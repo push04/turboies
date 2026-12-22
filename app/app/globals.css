@@ -109,3 +109,13 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 [data-theme=light] .i-sun,[data-theme=dark] .i-moon{display:none}
 .icon-btn span{display:grid}
+
+.pwrap{position:relative;display:block}.pwrap .in{padding-right:44px}
+.eye{position:absolute;right:0;top:0;height:100%;width:42px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--mute);transition:color .2s,transform .15s}
+.eye:hover{color:var(--ink)}.eye:active{transform:scale(.88)}.eye:focus-visible{outline:1px solid var(--ink);outline-offset:-3px}
+.hint{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);margin:-6px 0 12px;animation:rise .25s both}
+.meter{display:flex;align-items:center;gap:4px;margin:-4px 0 14px}.meter i{flex:1;height:3px;background:var(--line);transition:background .25s}.meter i.on{background:var(--ink)}.meter .label{flex:none;margin-left:8px;min-width:58px}
+.check{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--soft);cursor:pointer;margin:2px 0 10px;user-select:none}
+.check input{appearance:none;width:16px;height:16px;border:1px solid var(--ink);display:grid;place-items:center;cursor:pointer;margin:0;transition:background .15s}
+.check input:checked{background:var(--ink)}.check input:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--bg);border-bottom:2px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
+.check input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}

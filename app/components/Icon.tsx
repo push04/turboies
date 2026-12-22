@@ -25,6 +25,7 @@ const P: Record<string, string> = {
   user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0',
   skip: 'M5 5l8 7-8 7zM16 5v14',
   eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',
+  eyeoff: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM4 4l16 16',
   alert: 'M12 3l10 18H2zM12 10v5M12 17.500v.5',
 };
 export default function Icon({ n, size = 20, ...rest }: { n: keyof typeof P | string; size?: number } & SVGProps<SVGSVGElement>) {

@@ -1,19 +1,26 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Icon from '@/components/Icon';
 import ThemeToggle from '@/components/ThemeToggle';
 import { supabaseBrowser } from '@/lib/supabase/client';
 export default function Login() {
   const [mode, setMode] = useState<'in' | 'up'>('in'); const [email, setEmail] = useState(''); const [pw, setPw] = useState('');
+  const [show, setShow] = useState(false); const [pw2, setPw2] = useState(''); const [caps, setCaps] = useState(false); const [remember, setRemember] = useState(true); const idRef = useRef<HTMLInputElement>(null); const pwRef = useRef<HTMLInputElement>(null);
   const [err, setErr] = useState(''); const [info, setInfo] = useState(''); const [busy, setBusy] = useState(false); const router = useRouter();
+  useEffect(() => { const u = localStorage.getItem('turboies.user'); if (u) { setEmail(u); pwRef.current?.focus(); } else idRef.current?.focus(); }, []);
+  const score = (() => { let n = 0; if (pw.length >= 8) n++; if (pw.length >= 12) n++; if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) n++; if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) n++; return n; })();
+  const nice = (m: string) => /invalid login/i.test(m) ? 'That username or password is not right.' : /already registered/i.test(m) ? 'An account with this name already exists. Try signing in.' : /rate limit|too many/i.test(m) ? 'Too many attempts. Wait a minute and try again.' : /fetch|network/i.test(m) ? 'No connection. Check your network.' : m;
   const go = async (e: React.FormEvent) => {
-    e.preventDefault(); setErr(''); setInfo(''); setBusy(true);
+    e.preventDefault(); setErr(''); setInfo('');
+    if (mode === 'up' && pw !== pw2) return setErr('The two passwords do not match.');
+    setBusy(true);
     const sb = supabaseBrowser();
     const id = email.trim().includes('@') ? email.trim() : `${email.trim().toLowerCase()}@turboies.online`;
     const { data, error } = mode === 'in' ? await sb.auth.signInWithPassword({ email: id, password: pw }) : await sb.auth.signUp({ email: id, password: pw });
     setBusy(false);
-    if (error) return setErr(error.message);
+    if (error) return setErr(nice(error.message));
+    if (remember) localStorage.setItem('turboies.user', email.trim()); else localStorage.removeItem('turboies.user');
     if (mode === 'up' && !data.session) return setInfo('Account created. Check your email to confirm it, then sign in.');
     router.replace('/'); router.refresh();
   };
@@ -26,11 +33,23 @@ export default function Login() {
           <div><div style={{ fontWeight: 600, fontSize: 18, letterSpacing: '.01em' }}>turboIES</div><div className="label">Mechanical, ESE objective</div></div>
         </div>
         <div className="tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={mode === 'in'} onClick={() => setMode('in')}>Sign in</button>
-          <button type="button" role="tab" aria-selected={mode === 'up'} onClick={() => setMode('up')}>Create account</button>
+          <button type="button" role="tab" aria-selected={mode === 'in'} onClick={() => { setMode('in'); setErr(''); setInfo(''); }}>Sign in</button>
+          <button type="button" role="tab" aria-selected={mode === 'up'} onClick={() => { setMode('up'); setErr(''); setInfo(''); }}>Create account</button>
         </div>
-        <label className="field"><span className="label">Email or username</span><input className="in" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-        <label className="field"><span className="label">Password</span><input className="in" type="password" required minLength={8} autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={pw} onChange={(e) => setPw(e.target.value)} /></label>
+        <label className="field"><span className="label">Email or username</span><input ref={idRef} className="in" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label className="field"><span className="label">Password</span>
+          <span className="pwrap">
+            <input ref={pwRef} className="in" type={show ? 'text' : 'password'} required minLength={8} autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={pw}
+              onChange={(e) => setPw(e.target.value)} onKeyUp={(e) => setCaps(e.getModifierState('CapsLock'))} onBlur={() => setCaps(false)} />
+            <button type="button" className="eye" onClick={() => setShow((v) => !v)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} title={show ? 'Hide password' : 'Show password'}><Icon n={show ? 'eyeoff' : 'eye'} size={18} /></button>
+          </span>
+        </label>
+        {caps && <div className="hint" role="status"><Icon n="alert" size={14} /> Caps Lock is on</div>}
+        {mode === 'up' && (<>
+          <div className="meter" aria-hidden="true">{[0, 1, 2, 3].map((i) => <i key={i} className={i < score ? 'on' : ''} />)}<span className="label">{['Too short', 'Weak', 'Fair', 'Good', 'Strong'][score]}</span></div>
+          <label className="field"><span className="label">Confirm password</span><input className="in" type={show ? 'text' : 'password'} required minLength={8} autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} /></label>
+        </>)}
+        <label className="check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /><span>Remember my username on this device</span></label>
         {err && <div className="err" role="alert">{err}</div>}{info && <div className="err" role="status">{info}</div>}
         <button className="btn solid" style={{ width: '100%', marginTop: 8 }} disabled={busy}><span>{busy ? 'Please wait' : mode === 'in' ? 'Sign in' : 'Create account'}</span><Icon n="arrow" size={18} /></button>
       </form>
