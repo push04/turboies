@@ -20,6 +20,15 @@ export default function Practice() {
     setQ((data?.[0] as Q) || null); setBusy(false);
   }, [sb, year, paper]);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => { // keyboard: A-D or 1-4 to answer, N or Enter for next, S to skip
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement; if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(t?.tagName)) return;
+      const k = e.key.toUpperCase(); const idx = '1234'.indexOf(k); const L = idx >= 0 ? 'ABCD'[idx] : k;
+      if ('ABCD'.includes(L) && L.length === 1 && !pick) { e.preventDefault(); choose(L); }
+      else if (k === 'N' || k === 'S' || (k === 'ENTER' && pick)) { e.preventDefault(); load(); }
+    };
+    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
+  });
   useEffect(() => { // counts only while the window is in view and focused
     const id = setInterval(() => { if (!done.current && !document.hidden && document.hasFocus()) { msRef.current += 250; setMs(msRef.current); } }, 250); return () => clearInterval(id);
   }, []);
@@ -46,9 +55,10 @@ export default function Practice() {
         : !q ? <div className="empty">No questions match this filter.</div> : (
           <section className="panel" key={q.id}>
             <h2><span>ESE {q.year} / Paper {q.paper === 1 ? 'I' : 'II'} / Q{q.number}</span>{q.unclear && <span className="chip">text unclear</span>}</h2>
-            {showImg ? <img className="qimg" src={`/api/img?p=${q.crop_path}`} alt={`Question ${q.number}`} onError={() => setImgOk(false)} /> : <p style={{ fontSize: 17, lineHeight: 1.6 }}>{q.stem}</p>}
+            {showImg ? <img key={q.id} className="qimg" src={`/api/img?p=${q.crop_path}`} alt={`Question ${q.number}: ${q.stem.slice(0, 120)}`} onError={() => setImgOk(false)} />
+              : <div><div className="err" role="status">The page image for this question is not available. The text below is machine-read and formulas or options may be wrong. Use Report a problem so it can be fixed.</div><p style={{ fontSize: 17, lineHeight: 1.6 }}>{q.stem}</p>{Object.entries(q.options || {}).map(([k, v]) => <p key={k} style={{ margin: '6px 0', color: 'var(--soft)' }}><b>{k}.</b> {v}</p>)}</div>}
             <div style={{ marginTop: 18 }}>
-              {letters.map((l, i) => (<button key={l} className="opt" aria-pressed={pick === l} onClick={() => choose(l)} style={{ ['--i' as any]: i }}><b>{l}</b><span>{showImg ? '' : q.options?.[l] || ''}{showImg && <span className="label">Option {l}</span>}</span></button>))}
+              {letters.map((l, i) => (<button key={l} className={'opt' + (pick && q.answer ? (l === q.answer ? ' right' : pick === l ? ' wrong' : '') : '')} aria-pressed={pick === l} onClick={() => choose(l)} style={{ ['--i' as any]: i }}><b>{l}</b><span>{showImg ? '' : q.options?.[l] || ''}{showImg && <span className="label">Option {l}</span>}</span><kbd>{l}</kbd></button>))}
             </div>
             {pick && <div className="sub" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icon n={q.answer ? (q.answer === pick ? 'check' : 'x') : 'alert'} size={18} />{q.answer ? (q.answer === pick ? 'Correct.' : `Not correct. Answer: ${q.answer}.`) : 'Saved. No answer key is loaded for this question yet.'}</div>}
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>

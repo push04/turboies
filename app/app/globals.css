@@ -119,3 +119,31 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 .check input{appearance:none;width:16px;height:16px;border:1px solid var(--ink);display:grid;place-items:center;cursor:pointer;margin:0;transition:background .15s}
 .check input:checked{background:var(--ink)}.check input:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--bg);border-bottom:2px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
 .check input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+
+/* rendered tutor text */
+.rich{line-height:1.65}.rich p{margin:.55em 0}.rich ol,.rich ul{margin:.5em 0 .5em 1.3em}.rich li{margin:.25em 0}
+.rich h1,.rich h2,.rich h3{font:600 16px var(--f-body);margin:1em 0 .4em}
+.rich table{border-collapse:collapse;margin:.8em 0;font-size:14px;display:block;overflow-x:auto;max-width:100%}
+.rich th,.rich td{border:1px solid var(--line2);padding:6px 10px;text-align:left}.rich th{font-weight:600}
+.rich code{font-family:var(--f-cond),monospace;border:1px solid var(--line);padding:0 4px}.rich pre{border:1px solid var(--line);padding:10px;overflow-x:auto}
+.rich .katex{font-size:1.06em;color:var(--ink)}.rich .katex-display{margin:.8em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.msg .rich>*{animation:rise .35s both}.msg .rich>*:nth-child(2){animation-delay:.05s}.msg .rich>*:nth-child(3){animation-delay:.1s}.msg .rich>*:nth-child(n+4){animation-delay:.15s}
+
+/* loading and motion */
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes route{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(.85)}100%{transform:scaleX(1);opacity:0}}
+@keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sk,.skel{background:linear-gradient(100deg,var(--line) 30%,var(--line2) 50%,var(--line) 70%);background-size:200% 100%;animation:shimmer 1.3s linear infinite;border-radius:0;min-height:14px}
+.rbar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--ink);transform-origin:left;z-index:99;pointer-events:none;animation:route .9s cubic-bezier(.2,.7,.2,1) both}
+.panel{transition:border-color .25s,transform .25s}.panel:hover{border-color:var(--ink)}
+.opt{transition:transform .18s,border-color .2s,background .2s}.opt:hover{transform:translateX(4px)}.opt:active{transform:scale(.99)}
+.opt.right{animation:pop .4s both;border-color:var(--ink)}.opt.wrong{animation:shake .4s both}
+.opt kbd,.kbd{font:500 12px var(--f-cond),sans-serif;border:1px solid var(--line2);padding:0 5px;margin-left:auto;color:var(--mute)}
+.qimg{animation:sweep .55s cubic-bezier(.2,.7,.2,1) both}
+.btn{transition:transform .12s,background .2s,color .2s,border-color .2s}.btn:active{transform:scale(.97)}
+.btn.solid:hover:not(:disabled){letter-spacing:.03em}
+.nav a,.nav button{transition:transform .18s}.nav a:hover,.nav button:hover{transform:translateY(-2px)}
+.tabs button{position:relative}.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .25s}.tabs button[aria-selected=true]::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.sk,.skel,.rbar,.qimg,.msg .rich>*,.opt.right,.opt.wrong{animation:none}}

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import Voice from '@/components/Voice';
+import Rich from '@/components/Rich';
 type M = { role: 'user' | 'model'; text: string };
 export default function Ask() {
   const [msgs, setMsgs] = useState<M[]>([]); const [text, setText] = useState(''); const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [qid, setQid] = useState('');
@@ -21,7 +22,7 @@ export default function Ask() {
       <section className="panel">
         <h2><span>Ask</span>{qid && <span className="chip">{qid.replace('ESE-', '')} attached</span>}</h2>
         {msgs.length === 0 && <div className="empty">Ask about a concept, a derivation or a question. {qid ? 'The attached question image is sent with your first message.' : 'Open a question and press Ask AI to attach it.'}</div>}
-        {msgs.map((m, i) => <div className="msg" key={i}><span className="label">{m.role === 'user' ? 'You' : 'Tutor'}</span>{m.text}</div>)}
+        {msgs.map((m, i) => <div className="msg" key={i}><span className="label">{m.role === 'user' ? 'You' : 'Tutor'}</span>{m.role === 'model' ? <Rich text={m.text} /> : <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>}</div>)}
         {busy && <div className="msg"><span className="label">Tutor</span><span className="dots"><span /><span /><span /></span></div>}
         {err && <div className="err" role="alert">{err}</div>}<div ref={end} />
         <form onSubmit={send} style={{ display: 'flex', gap: 8, marginTop: 14, alignItems: 'flex-end' }}>
