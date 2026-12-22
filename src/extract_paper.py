@@ -50,7 +50,20 @@ def get_ocr():
     if OCR is None:
         import os
         if os.environ.get("OCR_CUDA") == "1":
-            OCR = RapidOCR(det_use_cuda=True, cls_use_cuda=True, rec_use_cuda=True)
+            import onnxruntime as ort
+            _orig = ort.InferenceSession.__init__
+
+            def _init(self, path, sess_options=None, providers=None, provider_options=None, **kw):
+                return _orig(self, path, sess_options=sess_options,
+                             providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
+                             provider_options=[{"cudnn_conv_algo_search": "DEFAULT"}, {}], **kw)
+            ort.InferenceSession.__init__ = _init
+        if os.environ.get("OCR_ENGINE", "v5") == "v5":
+            from rapidocr import RapidOCR as R2, LangRec, ModelType, OCRVersion
+            OCR = R2(params={"Det.ocr_version": OCRVersion.PPOCRV5, "Det.model_type": ModelType.SERVER,
+                             "Rec.lang_type": LangRec.LATIN, "Rec.ocr_version": OCRVersion.PPOCRV5,
+                             "Rec.model_type": ModelType.MOBILE})
+            OCR._is_v5 = True
         else:
             OCR = RapidOCR()
     return OCR
@@ -123,10 +136,15 @@ def find_gutter(img):
 
 
 def _ocr_img(img, dx=0):
-    result, _ = get_ocr()(np.ascontiguousarray(img))
+    eng = get_ocr()
+    res = eng(np.ascontiguousarray(img))
+    if getattr(eng, "_is_v5", False):
+        items = [] if res.boxes is None else [(bx, t, sc) for bx, t, sc in zip(res.boxes, res.txts, res.scores)]
+    else:
+        items = [(it[0], it[1], float(it[2])) for it in (res[0] or [])]
     out = []
-    for item in (result or []):
-        box, txt, score = item[0], item[1], float(item[2])
+    for box, txt, score in items:
+        score = float(score)
         txt = clean_line(txt)
         if not txt:
             continue
