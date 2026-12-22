@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 export async function middleware(req: NextRequest) {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+    return new NextResponse('turboIES is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in the host environment.', { status: 503 });
   let res = NextResponse.next({ request: req });
   const sb = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
     cookies: {
@@ -8,7 +10,8 @@ export async function middleware(req: NextRequest) {
       setAll: (list) => { list.forEach(({ name, value }) => req.cookies.set(name, value)); res = NextResponse.next({ request: req }); list.forEach(({ name, value, options }) => res.cookies.set(name, value, options)); },
     },
   });
-  const { data } = await sb.auth.getUser();
+  let data: { user: unknown } = { user: null };
+  try { data = (await sb.auth.getUser()).data; } catch { /* network or auth outage: treat as signed out */ }
   const isLogin = req.nextUrl.pathname.startsWith('/login');
   if (!data.user && !isLogin) return NextResponse.redirect(new URL('/login', req.url));
   if (data.user && isLogin) return NextResponse.redirect(new URL('/', req.url));
