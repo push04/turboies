@@ -82,3 +82,18 @@ create policy own_notes on notes for all to authenticated using (user_id = auth.
 create policy own_bookmarks on bookmarks for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 -- embeddings: no policy => only the service role (server) can read/write; search runs in a server function.
 -- Storage: create PRIVATE bucket 'question-images'; no public policy; app requests signed URLs server-side.
+
+-- ---------- issue reports (figure mismatch, missing diagram, wrong text ...) ----------
+create table question_reports (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  question_id text not null references questions(id) on delete cascade,
+  kind text not null check (kind in ('figure_mismatch','diagram_missing','diagram_unclear','stem_wrong','option_wrong','options_missing','answer_wrong','duplicate','wrong_topic','crop_cut_off','other')),
+  note text, status text not null default 'open' check (status in ('open','fixed','wontfix')),
+  fix_note text, created_at timestamptz default now(), resolved_at timestamptz
+);
+create index question_reports_open on question_reports (status, kind);
+alter table question_reports enable row level security;
+create policy own_reports_select on question_reports for select to authenticated using (user_id = auth.uid());
+create policy own_reports_insert on question_reports for insert to authenticated with check (user_id = auth.uid());
+-- fixing/closing reports is done server-side with the service role (src/fetch_reports.py).
