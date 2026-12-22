@@ -104,8 +104,8 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 @keyframes blink{0%,100%{opacity:.15}50%{opacity:1}}@keyframes shim{to{background-position:-150% 0}}
 @keyframes scan{from{top:0}to{top:100%}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){animation:reveal .55s cubic-bezier(.5,0,.1,1)}
-@keyframes reveal{from{clip-path:circle(0 at var(--tx,95%) var(--ty,3%))}to{clip-path:circle(150% at var(--tx,95%) var(--ty,3%))}}
+::view-transition-new(root){animation:reveal .7s cubic-bezier(.65,0,.25,1) both}
+@keyframes reveal{from{clip-path:circle(0px at var(--tx,95%) var(--ty,3%))}to{clip-path:circle(var(--tr,150%) at var(--tx,95%) var(--ty,3%))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 [data-theme=light] .i-sun,[data-theme=dark] .i-moon{display:none}
 .icon-btn span{display:grid}
@@ -211,7 +211,6 @@ img,svg,video,canvas,audio,table{max-width:100%}
   .lp-facts{grid-template-columns:1fr 1fr}.lp-facts>div:nth-child(3){border-left:0;padding-left:0}.lp-facts>div:nth-child(n+3){border-top:1px solid var(--line)}
   .lp-row{grid-template-columns:28px 1fr;row-gap:6px}.lp-row p{grid-column:2}.lp-honest{grid-template-columns:1fr}}
 @media(max-width:480px){.lp-bar{padding:12px 14px}.lp main{padding:0 14px}.lp-link{padding:0 8px}.lp-cta{padding:0 12px}.lp-actions .btn{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){.lp-art path,.lp-art circle{animation:none;stroke-dashoffset:0}}
 
 /* google button: a drawn monochrome G that traces itself on hover */
 .gbtn{width:100%;gap:12px;margin-bottom:4px}
@@ -222,3 +221,16 @@ img,svg,video,canvas,audio,table{max-width:100%}
 @keyframes gtrace{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 .or{display:flex;align-items:center;gap:12px;margin:16px 0 14px;color:var(--mute);font-size:13px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.lp-art{overflow:visible}
+.lp-ticker{overflow:hidden;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lp-ticker>div{display:flex;width:max-content;animation:tick 70s linear infinite}.lp-ticker:hover>div{animation-play-state:paused}
+.lp-ticker ul{display:flex;list-style:none;padding:0}.lp-ticker li{font:300 26px/1 var(--f-cond),sans-serif;color:var(--mute);padding:18px 22px;transition:color .2s}.lp-ticker li:hover{color:var(--ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.lp-ticker>div{animation:none}}
+
+@media(max-width:760px){.lp-art{display:none}}
+
+.theming *,.theming *::before,.theming *::after{transition:none!important}
+.theme-btn{overflow:hidden}.theme-btn:hover{transform:none}.theme-btn .i-sun svg,.theme-btn .i-moon svg{animation:icon-in .5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes icon-in{from{transform:rotate(-80deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
