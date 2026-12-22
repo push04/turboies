@@ -8,3 +8,6 @@ question_bank/*.log
 question_bank/*_ocr.txt
 question_bank/syllabus_raw.txt
 download_*.log
+
+.env
+.env.*
