@@ -10,7 +10,8 @@ export default function Login() {
   const go = async (e: React.FormEvent) => {
     e.preventDefault(); setErr(''); setInfo(''); setBusy(true);
     const sb = supabaseBrowser();
-    const { data, error } = mode === 'in' ? await sb.auth.signInWithPassword({ email, password: pw }) : await sb.auth.signUp({ email, password: pw });
+    const id = email.trim().includes('@') ? email.trim() : `${email.trim().toLowerCase()}@turboies.online`;
+    const { data, error } = mode === 'in' ? await sb.auth.signInWithPassword({ email: id, password: pw }) : await sb.auth.signUp({ email: id, password: pw });
     setBusy(false);
     if (error) return setErr(error.message);
     if (mode === 'up' && !data.session) return setInfo('Account created. Check your email to confirm it, then sign in.');
@@ -28,7 +29,7 @@ export default function Login() {
           <button type="button" role="tab" aria-selected={mode === 'in'} onClick={() => setMode('in')}>Sign in</button>
           <button type="button" role="tab" aria-selected={mode === 'up'} onClick={() => setMode('up')}>Create account</button>
         </div>
-        <label className="field"><span className="label">Email</span><input className="in" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label className="field"><span className="label">Email or username</span><input className="in" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label className="field"><span className="label">Password</span><input className="in" type="password" required minLength={8} autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={pw} onChange={(e) => setPw(e.target.value)} /></label>
         {err && <div className="err" role="alert">{err}</div>}{info && <div className="err" role="status">{info}</div>}
         <button className="btn solid" style={{ width: '100%', marginTop: 8 }} disabled={busy}><span>{busy ? 'Please wait' : mode === 'in' ? 'Sign in' : 'Create account'}</span><Icon n="arrow" size={18} /></button>
