@@ -32,7 +32,7 @@ OCR_DUMP = os.environ.get("OCR_DUMP"); OCR_REPLAY = os.environ.get("OCR_REPLAY")
 _CTX = {"key": "", "pno": 0}
 OCR = None
 
-QID_RE = re.compile(r"^\s*(\d{1,3})\s*[\.\)]\s*(.*)$")
+QID_RE = re.compile(r"^\s*(\d{1,3})\s*[\.\)](?!\d)\s*(.*)$")
 OPT_RE = re.compile(r"^\s*[\(\[\{]?\s*([a-dA-D])\s*[\)\]\}\.Jj/\\|]\s*(.*)$")
 UNCLEAR_RE = re.compile(
     r"[^\x20-\x7E\u00A0-\u024F\u0370-\u03FF\u2000-\u206F\u2100-\u214F"
