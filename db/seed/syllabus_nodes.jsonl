@@ -1,0 +1,629 @@
+{"id": "P1", "level": "paper", "parent_id": null, "name": "Paper I", "paper": "P1", "sort": 0}
+{"id": "P1-S01", "level": "subject", "parent_id": "P1", "name": "Fluid Mechanics", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T01", "level": "topic", "parent_id": "P1-S01", "name": "Basic Concepts and Properties of Fluids", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T01-ST01", "level": "subtopic", "parent_id": "P1-S01-T01", "name": "Basic Concepts and Properties of Fluids", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T01-ST02", "level": "subtopic", "parent_id": "P1-S01-T01", "name": "Density, specific weight and specific gravity", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T01-ST03", "level": "subtopic", "parent_id": "P1-S01-T01", "name": "Viscosity and Newtonian/non-Newtonian fluids", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T01-ST04", "level": "subtopic", "parent_id": "P1-S01-T01", "name": "Surface tension and capillarity", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T01-ST05", "level": "subtopic", "parent_id": "P1-S01-T01", "name": "Bulk modulus and compressibility", "paper": "P1", "sort": 4}
+{"id": "P1-S01-T02", "level": "topic", "parent_id": "P1-S01", "name": "Manometry", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T02-ST01", "level": "subtopic", "parent_id": "P1-S01-T02", "name": "Manometry", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T02-ST02", "level": "subtopic", "parent_id": "P1-S01-T02", "name": "Simple manometer", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T02-ST03", "level": "subtopic", "parent_id": "P1-S01-T02", "name": "Differential manometer", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T02-ST04", "level": "subtopic", "parent_id": "P1-S01-T02", "name": "Inclined and inverted differential manometer", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T03", "level": "topic", "parent_id": "P1-S01", "name": "Fluid Statics", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T03-ST01", "level": "subtopic", "parent_id": "P1-S01-T03", "name": "Fluid Statics", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T03-ST02", "level": "subtopic", "parent_id": "P1-S01-T03", "name": "Hydrostatic pressure", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T03-ST03", "level": "subtopic", "parent_id": "P1-S01-T03", "name": "Pressure on submerged plane surfaces", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T03-ST04", "level": "subtopic", "parent_id": "P1-S01-T03", "name": "Pressure on curved surfaces", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T04", "level": "topic", "parent_id": "P1-S01", "name": "Buoyancy", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T04-ST01", "level": "subtopic", "parent_id": "P1-S01-T04", "name": "Buoyancy", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T04-ST02", "level": "subtopic", "parent_id": "P1-S01-T04", "name": "Archimedes principle", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T04-ST03", "level": "subtopic", "parent_id": "P1-S01-T04", "name": "Stability of floating bodies", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T04-ST04", "level": "subtopic", "parent_id": "P1-S01-T04", "name": "Metacentric height", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T05", "level": "topic", "parent_id": "P1-S01", "name": "Equations of Motion", "paper": "P1", "sort": 4}
+{"id": "P1-S01-T05-ST01", "level": "subtopic", "parent_id": "P1-S01-T05", "name": "Equations of Motion", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T05-ST02", "level": "subtopic", "parent_id": "P1-S01-T05", "name": "Euler equation of motion", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T05-ST03", "level": "subtopic", "parent_id": "P1-S01-T05", "name": "Newton's second law for fluid elements", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T06", "level": "topic", "parent_id": "P1-S01", "name": "Bernoulli's equation and applications", "paper": "P1", "sort": 5}
+{"id": "P1-S01-T06-ST01", "level": "subtopic", "parent_id": "P1-S01-T06", "name": "Bernoulli's equation and applications", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T06-ST02", "level": "subtopic", "parent_id": "P1-S01-T06", "name": "Venturi meter", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T06-ST03", "level": "subtopic", "parent_id": "P1-S01-T06", "name": "Orifice meter", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T06-ST04", "level": "subtopic", "parent_id": "P1-S01-T06", "name": "Pitot tube", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T06-ST05", "level": "subtopic", "parent_id": "P1-S01-T06", "name": "Flow measurement applications", "paper": "P1", "sort": 4}
+{"id": "P1-S01-T07", "level": "topic", "parent_id": "P1-S01", "name": "Viscous flow of incompressible fluids", "paper": "P1", "sort": 6}
+{"id": "P1-S01-T07-ST01", "level": "subtopic", "parent_id": "P1-S01-T07", "name": "Viscous flow of incompressible fluids", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T07-ST02", "level": "subtopic", "parent_id": "P1-S01-T07", "name": "Couette flow", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T07-ST03", "level": "subtopic", "parent_id": "P1-S01-T07", "name": "Poiseuille flow", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T07-ST04", "level": "subtopic", "parent_id": "P1-S01-T07", "name": "Shear stress distribution", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T08", "level": "topic", "parent_id": "P1-S01", "name": "Laminar and Turbulent flows", "paper": "P1", "sort": 7}
+{"id": "P1-S01-T08-ST01", "level": "subtopic", "parent_id": "P1-S01-T08", "name": "Laminar and Turbulent flows", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T08-ST02", "level": "subtopic", "parent_id": "P1-S01-T08", "name": "Reynolds number", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T08-ST03", "level": "subtopic", "parent_id": "P1-S01-T08", "name": "Boundary layer concepts", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T08-ST04", "level": "subtopic", "parent_id": "P1-S01-T08", "name": "Velocity distribution", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T09", "level": "topic", "parent_id": "P1-S01", "name": "Flow through pipes and head losses in pipes", "paper": "P1", "sort": 8}
+{"id": "P1-S01-T09-ST01", "level": "subtopic", "parent_id": "P1-S01-T09", "name": "Flow through pipes and head losses in pipes", "paper": "P1", "sort": 0}
+{"id": "P1-S01-T09-ST02", "level": "subtopic", "parent_id": "P1-S01-T09", "name": "Darcy-Weisbach equation", "paper": "P1", "sort": 1}
+{"id": "P1-S01-T09-ST03", "level": "subtopic", "parent_id": "P1-S01-T09", "name": "Friction factor and Moody chart", "paper": "P1", "sort": 2}
+{"id": "P1-S01-T09-ST04", "level": "subtopic", "parent_id": "P1-S01-T09", "name": "Minor losses", "paper": "P1", "sort": 3}
+{"id": "P1-S01-T09-ST05", "level": "subtopic", "parent_id": "P1-S01-T09", "name": "Pipe networks", "paper": "P1", "sort": 4}
+{"id": "P1-S02", "level": "subject", "parent_id": "P1", "name": "Thermodynamics and Heat transfer", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T01", "level": "topic", "parent_id": "P1-S02", "name": "Thermodynamic systems and processes", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T01-ST01", "level": "subtopic", "parent_id": "P1-S02-T01", "name": "Thermodynamic systems and processes", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T01-ST02", "level": "subtopic", "parent_id": "P1-S02-T01", "name": "Closed, open and isolated systems", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T01-ST03", "level": "subtopic", "parent_id": "P1-S02-T01", "name": "Reversible and irreversible processes", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T01-ST04", "level": "subtopic", "parent_id": "P1-S02-T01", "name": "Quasi-static processes", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T02", "level": "topic", "parent_id": "P1-S02", "name": "properties of pure substance", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T02-ST01", "level": "subtopic", "parent_id": "P1-S02-T02", "name": "properties of pure substance", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T02-ST02", "level": "subtopic", "parent_id": "P1-S02-T02", "name": "Phase change and steam tables", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T02-ST03", "level": "subtopic", "parent_id": "P1-S02-T02", "name": "P-v and T-s diagrams", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T02-ST04", "level": "subtopic", "parent_id": "P1-S02-T02", "name": "Quality and dryness fraction", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T03", "level": "topic", "parent_id": "P1-S02", "name": "Zeroth, First and Second Laws of Thermodynamics", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T03-ST01", "level": "subtopic", "parent_id": "P1-S02-T03", "name": "Zeroth, First and Second Laws of Thermodynamics", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T03-ST02", "level": "subtopic", "parent_id": "P1-S02-T03", "name": "Zeroth law and temperature", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T03-ST03", "level": "subtopic", "parent_id": "P1-S02-T03", "name": "First law for closed and open systems", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T03-ST04", "level": "subtopic", "parent_id": "P1-S02-T03", "name": "Second law, Kelvin-Planck and Clausius statements", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T03-ST05", "level": "subtopic", "parent_id": "P1-S02-T03", "name": "Carnot cycle and Carnot theorems", "paper": "P1", "sort": 4}
+{"id": "P1-S02-T04", "level": "topic", "parent_id": "P1-S02", "name": "Entropy, Irreversibility and availability", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T04-ST01", "level": "subtopic", "parent_id": "P1-S02-T04", "name": "Entropy, Irreversibility and availability", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T04-ST02", "level": "subtopic", "parent_id": "P1-S02-T04", "name": "Entropy change and inequality", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T04-ST03", "level": "subtopic", "parent_id": "P1-S02-T04", "name": "Availability and exergy", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T04-ST04", "level": "subtopic", "parent_id": "P1-S02-T04", "name": "Lost work", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T05", "level": "topic", "parent_id": "P1-S02", "name": "analysis of thermodynamic cycles related to energy conversion: Rankine, Otto, Diesel and Dual Cycles", "paper": "P1", "sort": 4}
+{"id": "P1-S02-T05-ST01", "level": "subtopic", "parent_id": "P1-S02-T05", "name": "analysis of thermodynamic cycles related to energy conversion: Rankine, Otto, Diesel and Dual Cycles", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T05-ST02", "level": "subtopic", "parent_id": "P1-S02-T05", "name": "Rankine cycle", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T05-ST03", "level": "subtopic", "parent_id": "P1-S02-T05", "name": "Otto cycle", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T05-ST04", "level": "subtopic", "parent_id": "P1-S02-T05", "name": "Diesel cycle", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T05-ST05", "level": "subtopic", "parent_id": "P1-S02-T05", "name": "Dual cycle", "paper": "P1", "sort": 4}
+{"id": "P1-S02-T05-ST06", "level": "subtopic", "parent_id": "P1-S02-T05", "name": "Air-standard assumptions", "paper": "P1", "sort": 5}
+{"id": "P1-S02-T06", "level": "topic", "parent_id": "P1-S02", "name": "ideal and real gases", "paper": "P1", "sort": 5}
+{"id": "P1-S02-T06-ST01", "level": "subtopic", "parent_id": "P1-S02-T06", "name": "ideal and real gases", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T06-ST02", "level": "subtopic", "parent_id": "P1-S02-T06", "name": "Ideal gas equation", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T06-ST03", "level": "subtopic", "parent_id": "P1-S02-T06", "name": "Real gas equations of state", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T06-ST04", "level": "subtopic", "parent_id": "P1-S02-T06", "name": "Compressibility factor", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T07", "level": "topic", "parent_id": "P1-S02", "name": "compressibility factor", "paper": "P1", "sort": 6}
+{"id": "P1-S02-T07-ST01", "level": "subtopic", "parent_id": "P1-S02-T07", "name": "compressibility factor", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T07-ST02", "level": "subtopic", "parent_id": "P1-S02-T07", "name": "Generalized compressibility chart", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T07-ST03", "level": "subtopic", "parent_id": "P1-S02-T07", "name": "Reduced properties", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T08", "level": "topic", "parent_id": "P1-S02", "name": "Gas mixtures", "paper": "P1", "sort": 7}
+{"id": "P1-S02-T08-ST01", "level": "subtopic", "parent_id": "P1-S02-T08", "name": "Gas mixtures", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T08-ST02", "level": "subtopic", "parent_id": "P1-S02-T08", "name": "Dalton's law and partial pressures", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T08-ST03", "level": "subtopic", "parent_id": "P1-S02-T08", "name": "Amagat's law", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T08-ST04", "level": "subtopic", "parent_id": "P1-S02-T08", "name": "Gas mixture properties", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T09", "level": "topic", "parent_id": "P1-S02", "name": "Modes of heat transfer", "paper": "P1", "sort": 8}
+{"id": "P1-S02-T09-ST01", "level": "subtopic", "parent_id": "P1-S02-T09", "name": "Modes of heat transfer", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T09-ST02", "level": "subtopic", "parent_id": "P1-S02-T09", "name": "Conduction", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T09-ST03", "level": "subtopic", "parent_id": "P1-S02-T09", "name": "Convection", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T09-ST04", "level": "subtopic", "parent_id": "P1-S02-T09", "name": "Radiation", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T10", "level": "topic", "parent_id": "P1-S02", "name": "Steady and unsteady heat conduction", "paper": "P1", "sort": 9}
+{"id": "P1-S02-T10-ST01", "level": "subtopic", "parent_id": "P1-S02-T10", "name": "Steady and unsteady heat conduction", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T10-ST02", "level": "subtopic", "parent_id": "P1-S02-T10", "name": "Fourier's law", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T10-ST03", "level": "subtopic", "parent_id": "P1-S02-T10", "name": "Plane wall and composite wall", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T10-ST04", "level": "subtopic", "parent_id": "P1-S02-T10", "name": "Cylinder and sphere conduction", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T10-ST05", "level": "subtopic", "parent_id": "P1-S02-T10", "name": "Transient conduction, lumped capacitance", "paper": "P1", "sort": 4}
+{"id": "P1-S02-T11", "level": "topic", "parent_id": "P1-S02", "name": "Thermal resistance", "paper": "P1", "sort": 10}
+{"id": "P1-S02-T11-ST01", "level": "subtopic", "parent_id": "P1-S02-T11", "name": "Thermal resistance", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T11-ST02", "level": "subtopic", "parent_id": "P1-S02-T11", "name": "Series and parallel thermal resistance", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T11-ST03", "level": "subtopic", "parent_id": "P1-S02-T11", "name": "Overall heat transfer coefficient", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T12", "level": "topic", "parent_id": "P1-S02", "name": "Fins", "paper": "P1", "sort": 11}
+{"id": "P1-S02-T12-ST01", "level": "subtopic", "parent_id": "P1-S02-T12", "name": "Fins", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T12-ST02", "level": "subtopic", "parent_id": "P1-S02-T12", "name": "Fin efficiency", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T12-ST03", "level": "subtopic", "parent_id": "P1-S02-T12", "name": "Fin effectiveness", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T12-ST04", "level": "subtopic", "parent_id": "P1-S02-T12", "name": "Straight and annular fins", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T13", "level": "topic", "parent_id": "P1-S02", "name": "Free and forced convection", "paper": "P1", "sort": 12}
+{"id": "P1-S02-T13-ST01", "level": "subtopic", "parent_id": "P1-S02-T13", "name": "Free and forced convection", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T13-ST02", "level": "subtopic", "parent_id": "P1-S02-T13", "name": "Natural convection", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T13-ST03", "level": "subtopic", "parent_id": "P1-S02-T13", "name": "Forced convection", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T13-ST04", "level": "subtopic", "parent_id": "P1-S02-T13", "name": "Boundary layer in convection", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T14", "level": "topic", "parent_id": "P1-S02", "name": "Correlations for convective heat transfer", "paper": "P1", "sort": 13}
+{"id": "P1-S02-T14-ST01", "level": "subtopic", "parent_id": "P1-S02-T14", "name": "Correlations for convective heat transfer", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T14-ST02", "level": "subtopic", "parent_id": "P1-S02-T14", "name": "Nusselt, Prandtl and Grashof numbers", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T14-ST03", "level": "subtopic", "parent_id": "P1-S02-T14", "name": "Dittus-Boelter and Sieder-Tate correlations", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T15", "level": "topic", "parent_id": "P1-S02", "name": "Radiative heat transfer \u2013 Radiation heat transfer co-efficient", "paper": "P1", "sort": 14}
+{"id": "P1-S02-T15-ST01", "level": "subtopic", "parent_id": "P1-S02-T15", "name": "Radiative heat transfer \u2013 Radiation heat transfer co-efficient", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T15-ST02", "level": "subtopic", "parent_id": "P1-S02-T15", "name": "Stefan-Boltzmann law", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T15-ST03", "level": "subtopic", "parent_id": "P1-S02-T15", "name": "Emissivity and absorptivity", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T15-ST04", "level": "subtopic", "parent_id": "P1-S02-T15", "name": "View factor", "paper": "P1", "sort": 3}
+{"id": "P1-S02-T15-ST05", "level": "subtopic", "parent_id": "P1-S02-T15", "name": "Radiation heat transfer coefficient", "paper": "P1", "sort": 4}
+{"id": "P1-S02-T16", "level": "topic", "parent_id": "P1-S02", "name": "boiling and condensation", "paper": "P1", "sort": 15}
+{"id": "P1-S02-T16-ST01", "level": "subtopic", "parent_id": "P1-S02-T16", "name": "boiling and condensation", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T16-ST02", "level": "subtopic", "parent_id": "P1-S02-T16", "name": "Boiling curve and regimes", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T16-ST03", "level": "subtopic", "parent_id": "P1-S02-T16", "name": "Film and drop-wise condensation", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T17", "level": "topic", "parent_id": "P1-S02", "name": "Heat exchanger performance analysis", "paper": "P1", "sort": 16}
+{"id": "P1-S02-T17-ST01", "level": "subtopic", "parent_id": "P1-S02-T17", "name": "Heat exchanger performance analysis", "paper": "P1", "sort": 0}
+{"id": "P1-S02-T17-ST02", "level": "subtopic", "parent_id": "P1-S02-T17", "name": "Parallel and counter flow", "paper": "P1", "sort": 1}
+{"id": "P1-S02-T17-ST03", "level": "subtopic", "parent_id": "P1-S02-T17", "name": "LMTD method", "paper": "P1", "sort": 2}
+{"id": "P1-S02-T17-ST04", "level": "subtopic", "parent_id": "P1-S02-T17", "name": "Effectiveness-NTU method", "paper": "P1", "sort": 3}
+{"id": "P1-S03", "level": "subject", "parent_id": "P1", "name": "IC Engines, Refrigeration and Air conditioning", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T01", "level": "topic", "parent_id": "P1-S03", "name": "SI and CI Engines", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T01-ST01", "level": "subtopic", "parent_id": "P1-S03-T01", "name": "SI and CI Engines", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T01-ST02", "level": "subtopic", "parent_id": "P1-S03-T01", "name": "Four-stroke and two-stroke engines", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T01-ST03", "level": "subtopic", "parent_id": "P1-S03-T01", "name": "Spark ignition and compression ignition", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T01-ST04", "level": "subtopic", "parent_id": "P1-S03-T01", "name": "Engine cycles", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T02", "level": "topic", "parent_id": "P1-S03", "name": "Engine Systems and Components", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T02-ST01", "level": "subtopic", "parent_id": "P1-S03-T02", "name": "Engine Systems and Components", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T02-ST02", "level": "subtopic", "parent_id": "P1-S03-T02", "name": "Fuel injection system", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T02-ST03", "level": "subtopic", "parent_id": "P1-S03-T02", "name": "Ignition system", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T02-ST04", "level": "subtopic", "parent_id": "P1-S03-T02", "name": "Cooling and lubrication systems", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T02-ST05", "level": "subtopic", "parent_id": "P1-S03-T02", "name": "Valve timing", "paper": "P1", "sort": 4}
+{"id": "P1-S03-T03", "level": "topic", "parent_id": "P1-S03", "name": "Performance characteristics and testing of IC Engines", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T03-ST01", "level": "subtopic", "parent_id": "P1-S03-T03", "name": "Performance characteristics and testing of IC Engines", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T03-ST02", "level": "subtopic", "parent_id": "P1-S03-T03", "name": "Indicated and brake power", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T03-ST03", "level": "subtopic", "parent_id": "P1-S03-T03", "name": "Thermal efficiency", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T03-ST04", "level": "subtopic", "parent_id": "P1-S03-T03", "name": "Mean effective pressure", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T03-ST05", "level": "subtopic", "parent_id": "P1-S03-T03", "name": "Performance curves", "paper": "P1", "sort": 4}
+{"id": "P1-S03-T03-ST06", "level": "subtopic", "parent_id": "P1-S03-T03", "name": "Morse test", "paper": "P1", "sort": 5}
+{"id": "P1-S03-T04", "level": "topic", "parent_id": "P1-S03", "name": "Fuels", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T04-ST01", "level": "subtopic", "parent_id": "P1-S03-T04", "name": "Fuels", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T04-ST02", "level": "subtopic", "parent_id": "P1-S03-T04", "name": "Petrol and diesel properties", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T04-ST03", "level": "subtopic", "parent_id": "P1-S03-T04", "name": "Octane and cetane number", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T04-ST04", "level": "subtopic", "parent_id": "P1-S03-T04", "name": "Alternative fuels", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T05", "level": "topic", "parent_id": "P1-S03", "name": "Emissions and Emission Control", "paper": "P1", "sort": 4}
+{"id": "P1-S03-T05-ST01", "level": "subtopic", "parent_id": "P1-S03-T05", "name": "Emissions and Emission Control", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T05-ST02", "level": "subtopic", "parent_id": "P1-S03-T05", "name": "Exhaust gas emissions", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T05-ST03", "level": "subtopic", "parent_id": "P1-S03-T05", "name": "Catalytic converters", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T05-ST04", "level": "subtopic", "parent_id": "P1-S03-T05", "name": "EGR", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T06", "level": "topic", "parent_id": "P1-S03", "name": "Vapour compression refrigeration", "paper": "P1", "sort": 5}
+{"id": "P1-S03-T06-ST01", "level": "subtopic", "parent_id": "P1-S03-T06", "name": "Vapour compression refrigeration", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T06-ST02", "level": "subtopic", "parent_id": "P1-S03-T06", "name": "Vapour compression cycle", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T06-ST03", "level": "subtopic", "parent_id": "P1-S03-T06", "name": "COP and performance", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T06-ST04", "level": "subtopic", "parent_id": "P1-S03-T06", "name": "p-h and T-s diagrams", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T07", "level": "topic", "parent_id": "P1-S03", "name": "Refrigerants and Working cycles", "paper": "P1", "sort": 6}
+{"id": "P1-S03-T07-ST01", "level": "subtopic", "parent_id": "P1-S03-T07", "name": "Refrigerants and Working cycles", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T07-ST02", "level": "subtopic", "parent_id": "P1-S03-T07", "name": "Refrigerant properties", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T07-ST03", "level": "subtopic", "parent_id": "P1-S03-T07", "name": "Refrigerant selection", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T07-ST04", "level": "subtopic", "parent_id": "P1-S03-T07", "name": "CFC/HCFC/HFC alternatives", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T08", "level": "topic", "parent_id": "P1-S03", "name": "Compressors, Condensers, Evaporators and Expansion devices", "paper": "P1", "sort": 7}
+{"id": "P1-S03-T08-ST01", "level": "subtopic", "parent_id": "P1-S03-T08", "name": "Compressors, Condensers, Evaporators and Expansion devices", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T08-ST02", "level": "subtopic", "parent_id": "P1-S03-T08", "name": "Reciprocating and rotary compressors", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T08-ST03", "level": "subtopic", "parent_id": "P1-S03-T08", "name": "Air-cooled and water-cooled condensers", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T08-ST04", "level": "subtopic", "parent_id": "P1-S03-T08", "name": "Evaporator types", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T08-ST05", "level": "subtopic", "parent_id": "P1-S03-T08", "name": "Capillary tube and TXV", "paper": "P1", "sort": 4}
+{"id": "P1-S03-T09", "level": "topic", "parent_id": "P1-S03", "name": "Other types of refrigeration systems like Vapour Absorption, Vapour jet, thermo electric and Vortex tube refrigeration", "paper": "P1", "sort": 8}
+{"id": "P1-S03-T09-ST01", "level": "subtopic", "parent_id": "P1-S03-T09", "name": "Other types of refrigeration systems like Vapour Absorption, Vapour jet, thermo electric and Vortex tube refrigeration", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T09-ST02", "level": "subtopic", "parent_id": "P1-S03-T09", "name": "Vapour absorption refrigeration", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T09-ST03", "level": "subtopic", "parent_id": "P1-S03-T09", "name": "Vapour jet refrigeration", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T09-ST04", "level": "subtopic", "parent_id": "P1-S03-T09", "name": "Thermoelectric refrigeration", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T09-ST05", "level": "subtopic", "parent_id": "P1-S03-T09", "name": "Vortex tube refrigeration", "paper": "P1", "sort": 4}
+{"id": "P1-S03-T10", "level": "topic", "parent_id": "P1-S03", "name": "Psychrometric properties and processes", "paper": "P1", "sort": 9}
+{"id": "P1-S03-T10-ST01", "level": "subtopic", "parent_id": "P1-S03-T10", "name": "Psychrometric properties and processes", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T10-ST02", "level": "subtopic", "parent_id": "P1-S03-T10", "name": "Dry bulb and wet bulb temperature", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T10-ST03", "level": "subtopic", "parent_id": "P1-S03-T10", "name": "Relative humidity", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T10-ST04", "level": "subtopic", "parent_id": "P1-S03-T10", "name": "Psychrometric chart", "paper": "P1", "sort": 3}
+{"id": "P1-S03-T10-ST05", "level": "subtopic", "parent_id": "P1-S03-T10", "name": "Sensible and latent cooling", "paper": "P1", "sort": 4}
+{"id": "P1-S03-T10-ST06", "level": "subtopic", "parent_id": "P1-S03-T10", "name": "Adiabatic saturation", "paper": "P1", "sort": 5}
+{"id": "P1-S03-T11", "level": "topic", "parent_id": "P1-S03", "name": "Comfort chart", "paper": "P1", "sort": 10}
+{"id": "P1-S03-T11-ST01", "level": "subtopic", "parent_id": "P1-S03-T11", "name": "Comfort chart", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T11-ST02", "level": "subtopic", "parent_id": "P1-S03-T11", "name": "Comfort zone", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T11-ST03", "level": "subtopic", "parent_id": "P1-S03-T11", "name": "Thermal comfort parameters", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T12", "level": "topic", "parent_id": "P1-S03", "name": "Comfort and industrial air conditioning", "paper": "P1", "sort": 11}
+{"id": "P1-S03-T12-ST01", "level": "subtopic", "parent_id": "P1-S03-T12", "name": "Comfort and industrial air conditioning", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T12-ST02", "level": "subtopic", "parent_id": "P1-S03-T12", "name": "Comfort air conditioning", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T12-ST03", "level": "subtopic", "parent_id": "P1-S03-T12", "name": "Industrial air conditioning", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T13", "level": "topic", "parent_id": "P1-S03", "name": "Load calculations and Heat pumps", "paper": "P1", "sort": 12}
+{"id": "P1-S03-T13-ST01", "level": "subtopic", "parent_id": "P1-S03-T13", "name": "Load calculations and Heat pumps", "paper": "P1", "sort": 0}
+{"id": "P1-S03-T13-ST02", "level": "subtopic", "parent_id": "P1-S03-T13", "name": "Cooling load estimation", "paper": "P1", "sort": 1}
+{"id": "P1-S03-T13-ST03", "level": "subtopic", "parent_id": "P1-S03-T13", "name": "Heat pump COP", "paper": "P1", "sort": 2}
+{"id": "P1-S03-T13-ST04", "level": "subtopic", "parent_id": "P1-S03-T13", "name": "Heating load", "paper": "P1", "sort": 3}
+{"id": "P1-S04", "level": "subject", "parent_id": "P1", "name": "Turbo Machinery", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T01", "level": "topic", "parent_id": "P1-S04", "name": "Reciprocating and Rotary pumps", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T01-ST01", "level": "subtopic", "parent_id": "P1-S04-T01", "name": "Reciprocating and Rotary pumps", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T01-ST02", "level": "subtopic", "parent_id": "P1-S04-T01", "name": "Reciprocating pump performance", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T01-ST03", "level": "subtopic", "parent_id": "P1-S04-T01", "name": "Centrifugal pump", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T01-ST04", "level": "subtopic", "parent_id": "P1-S04-T01", "name": "Rotary positive displacement pumps", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T01-ST05", "level": "subtopic", "parent_id": "P1-S04-T01", "name": "Pump head and efficiency", "paper": "P1", "sort": 4}
+{"id": "P1-S04-T01-ST06", "level": "subtopic", "parent_id": "P1-S04-T01", "name": "Cavitation and NPSH", "paper": "P1", "sort": 5}
+{"id": "P1-S04-T01-ST07", "level": "subtopic", "parent_id": "P1-S04-T01", "name": "Specific speed", "paper": "P1", "sort": 6}
+{"id": "P1-S04-T02", "level": "topic", "parent_id": "P1-S04", "name": "Pelton wheel", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T02-ST01", "level": "subtopic", "parent_id": "P1-S04-T02", "name": "Pelton wheel", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T02-ST02", "level": "subtopic", "parent_id": "P1-S04-T02", "name": "Pelton turbine velocity triangles", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T02-ST03", "level": "subtopic", "parent_id": "P1-S04-T02", "name": "Bucket geometry and efficiency", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T02-ST04", "level": "subtopic", "parent_id": "P1-S04-T02", "name": "Jet ratio", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T03", "level": "topic", "parent_id": "P1-S04", "name": "Kaplan and Francis Turbines", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T03-ST01", "level": "subtopic", "parent_id": "P1-S04-T03", "name": "Kaplan and Francis Turbines", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T03-ST02", "level": "subtopic", "parent_id": "P1-S04-T03", "name": "Francis runner and draft tube", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T03-ST03", "level": "subtopic", "parent_id": "P1-S04-T03", "name": "Kaplan blade and hub", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T03-ST04", "level": "subtopic", "parent_id": "P1-S04-T03", "name": "Hydraulic efficiency", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T04", "level": "topic", "parent_id": "P1-S04", "name": "velocity diagrams", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T04-ST01", "level": "subtopic", "parent_id": "P1-S04-T04", "name": "velocity diagrams", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T04-ST02", "level": "subtopic", "parent_id": "P1-S04-T04", "name": "Inlet and outlet velocity triangles", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T04-ST03", "level": "subtopic", "parent_id": "P1-S04-T04", "name": "Euler turbomachinery equation", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T04-ST04", "level": "subtopic", "parent_id": "P1-S04-T04", "name": "Degree of reaction", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T05", "level": "topic", "parent_id": "P1-S04", "name": "Impulse and Reaction principles", "paper": "P1", "sort": 4}
+{"id": "P1-S04-T05-ST01", "level": "subtopic", "parent_id": "P1-S04-T05", "name": "Impulse and Reaction principles", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T05-ST02", "level": "subtopic", "parent_id": "P1-S04-T05", "name": "Impulse turbine", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T05-ST03", "level": "subtopic", "parent_id": "P1-S04-T05", "name": "Reaction turbine", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T06", "level": "topic", "parent_id": "P1-S04", "name": "Steam and Gas Turbines", "paper": "P1", "sort": 5}
+{"id": "P1-S04-T06-ST01", "level": "subtopic", "parent_id": "P1-S04-T06", "name": "Steam and Gas Turbines", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T06-ST02", "level": "subtopic", "parent_id": "P1-S04-T06", "name": "Steam turbine staging and compounding", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T06-ST03", "level": "subtopic", "parent_id": "P1-S04-T06", "name": "Gas turbine cycles", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T06-ST04", "level": "subtopic", "parent_id": "P1-S04-T06", "name": "Reheat and intercooling", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T06-ST05", "level": "subtopic", "parent_id": "P1-S04-T06", "name": "Nozzle and blade thermodynamics", "paper": "P1", "sort": 4}
+{"id": "P1-S04-T07", "level": "topic", "parent_id": "P1-S04", "name": "Theory of Jet Propulsion \u2013 Pulse jet and Ram Jet Engines", "paper": "P1", "sort": 6}
+{"id": "P1-S04-T07-ST01", "level": "subtopic", "parent_id": "P1-S04-T07", "name": "Theory of Jet Propulsion \u2013 Pulse jet and Ram Jet Engines", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T07-ST02", "level": "subtopic", "parent_id": "P1-S04-T07", "name": "Pulse jet engine", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T07-ST03", "level": "subtopic", "parent_id": "P1-S04-T07", "name": "Ram jet engine", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T07-ST04", "level": "subtopic", "parent_id": "P1-S04-T07", "name": "Thrust and propulsive efficiency", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T08", "level": "topic", "parent_id": "P1-S04", "name": "Reciprocating and Rotary Compressors \u2013 Theory and Applications", "paper": "P1", "sort": 7}
+{"id": "P1-S04-T08-ST01", "level": "subtopic", "parent_id": "P1-S04-T08", "name": "Reciprocating and Rotary Compressors \u2013 Theory and Applications", "paper": "P1", "sort": 0}
+{"id": "P1-S04-T08-ST02", "level": "subtopic", "parent_id": "P1-S04-T08", "name": "Reciprocating compressor work and efficiency", "paper": "P1", "sort": 1}
+{"id": "P1-S04-T08-ST03", "level": "subtopic", "parent_id": "P1-S04-T08", "name": "Rotary vane and screw compressors", "paper": "P1", "sort": 2}
+{"id": "P1-S04-T08-ST04", "level": "subtopic", "parent_id": "P1-S04-T08", "name": "Intercooling", "paper": "P1", "sort": 3}
+{"id": "P1-S04-T08-ST05", "level": "subtopic", "parent_id": "P1-S04-T08", "name": "Compressor surge and choking", "paper": "P1", "sort": 4}
+{"id": "P1-S05", "level": "subject", "parent_id": "P1", "name": "Power Plant Engineering", "paper": "P1", "sort": 4}
+{"id": "P1-S05-T01", "level": "topic", "parent_id": "P1-S05", "name": "Rankine and Brayton cycles with regeneration and reheat", "paper": "P1", "sort": 0}
+{"id": "P1-S05-T01-ST01", "level": "subtopic", "parent_id": "P1-S05-T01", "name": "Rankine and Brayton cycles with regeneration and reheat", "paper": "P1", "sort": 0}
+{"id": "P1-S05-T01-ST02", "level": "subtopic", "parent_id": "P1-S05-T01", "name": "Regenerative Rankine cycle", "paper": "P1", "sort": 1}
+{"id": "P1-S05-T01-ST03", "level": "subtopic", "parent_id": "P1-S05-T01", "name": "Reheat Rankine cycle", "paper": "P1", "sort": 2}
+{"id": "P1-S05-T01-ST04", "level": "subtopic", "parent_id": "P1-S05-T01", "name": "Brayton cycle with regeneration", "paper": "P1", "sort": 3}
+{"id": "P1-S05-T01-ST05", "level": "subtopic", "parent_id": "P1-S05-T01", "name": "Brayton cycle with intercooling and reheat", "paper": "P1", "sort": 4}
+{"id": "P1-S05-T02", "level": "topic", "parent_id": "P1-S05", "name": "Fuels and their properties", "paper": "P1", "sort": 1}
+{"id": "P1-S05-T02-ST01", "level": "subtopic", "parent_id": "P1-S05-T02", "name": "Fuels and their properties", "paper": "P1", "sort": 0}
+{"id": "P1-S05-T02-ST02", "level": "subtopic", "parent_id": "P1-S05-T02", "name": "Solid, liquid and gaseous fuels", "paper": "P1", "sort": 1}
+{"id": "P1-S05-T02-ST03", "level": "subtopic", "parent_id": "P1-S05-T02", "name": "Calorific value", "paper": "P1", "sort": 2}
+{"id": "P1-S05-T02-ST04", "level": "subtopic", "parent_id": "P1-S05-T02", "name": "Proximate and ultimate analysis", "paper": "P1", "sort": 3}
+{"id": "P1-S05-T03", "level": "topic", "parent_id": "P1-S05", "name": "Flue gas analysis", "paper": "P1", "sort": 2}
+{"id": "P1-S05-T03-ST01", "level": "subtopic", "parent_id": "P1-S05-T03", "name": "Flue gas analysis", "paper": "P1", "sort": 0}
+{"id": "P1-S05-T03-ST02", "level": "subtopic", "parent_id": "P1-S05-T03", "name": "Orsat apparatus", "paper": "P1", "sort": 1}
+{"id": "P1-S05-T03-ST03", "level": "subtopic", "parent_id": "P1-S05-T03", "name": "Excess air", "paper": "P1", "sort": 2}
+{"id": "P1-S05-T03-ST04", "level": "subtopic", "parent_id": "P1-S05-T03", "name": "Combustion equations", "paper": "P1", "sort": 3}
+{"id": "P1-S05-T04", "level": "topic", "parent_id": "P1-S05", "name": "Boilers", "paper": "P1", "sort": 3}
+{"id": "P1-S05-T04-ST01", "level": "subtopic", "parent_id": "P1-S05-T04", "name": "Boilers", "paper": "P1", "sort": 0}
+{"id": "P1-S05-T04-ST02", "level": "subtopic", "parent_id": "P1-S05-T04", "name": "Fire tube and water tube boilers", "paper": "P1", "sort": 1}
+{"id": "P1-S05-T04-ST03", "level": "subtopic", "parent_id": "P1-S05-T04", "name": "Boiler efficiency", "paper": "P1", "sort": 2}
+{"id": "P1-S05-T04-ST04", "level": "subtopic", "parent_id": "P1-S05-T04", "name": "Boiler mountings and accessories", "paper": "P1", "sort": 3}
+{"id": "P1-S05-T04-ST05", "level": "subtopic", "parent_id": "P1-S05-T04", "name": "Steam generation and circulation", "paper": "P1", "sort": 4}
+{"id": "P1-S05-T05", "level": "topic", "parent_id": "P1-S05", "name": "steam turbines and other power plant components like condensers, air ejectors, electrostatic precipitators and cooling towers \u2013 their theory and design, types and applications", "paper": "P1", "sort": 4}
+{"id": "P1-S05-T05-ST01", "level": "subtopic", "parent_id": "P1-S05-T05", "name": "steam turbines and other power plant components like condensers, air ejectors, electrostatic precipitators and cooling towers \u2013 their theory and design, types and applications", "paper": "P1", "sort": 0}
+{"id": "P1-S05-T05-ST02", "level": "subtopic", "parent_id": "P1-S05-T05", "name": "Steam turbines", "paper": "P1", "sort": 1}
+{"id": "P1-S05-T05-ST03", "level": "subtopic", "parent_id": "P1-S05-T05", "name": "Condensers and vacuum systems", "paper": "P1", "sort": 2}
+{"id": "P1-S05-T05-ST04", "level": "subtopic", "parent_id": "P1-S05-T05", "name": "Air ejectors", "paper": "P1", "sort": 3}
+{"id": "P1-S05-T05-ST05", "level": "subtopic", "parent_id": "P1-S05-T05", "name": "Electrostatic precipitators", "paper": "P1", "sort": 4}
+{"id": "P1-S05-T05-ST06", "level": "subtopic", "parent_id": "P1-S05-T05", "name": "Cooling towers", "paper": "P1", "sort": 5}
+{"id": "P1-S06", "level": "subject", "parent_id": "P1", "name": "Renewable Sources of Energy", "paper": "P1", "sort": 5}
+{"id": "P1-S06-T01", "level": "topic", "parent_id": "P1-S06", "name": "Solar Radiation", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T01-ST01", "level": "subtopic", "parent_id": "P1-S06-T01", "name": "Solar Radiation", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T01-ST02", "level": "subtopic", "parent_id": "P1-S06-T01", "name": "Solar constant", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T01-ST03", "level": "subtopic", "parent_id": "P1-S06-T01", "name": "Solar spectrum", "paper": "P1", "sort": 2}
+{"id": "P1-S06-T01-ST04", "level": "subtopic", "parent_id": "P1-S06-T01", "name": "Incident radiation on surfaces", "paper": "P1", "sort": 3}
+{"id": "P1-S06-T02", "level": "topic", "parent_id": "P1-S06", "name": "Solar Thermal Energy collection - Flat Plate and focusing collectors their materials and performance", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T02-ST01", "level": "subtopic", "parent_id": "P1-S06-T02", "name": "Solar Thermal Energy collection - Flat Plate and focusing collectors their materials and performance", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T02-ST02", "level": "subtopic", "parent_id": "P1-S06-T02", "name": "Flat plate collector", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T02-ST03", "level": "subtopic", "parent_id": "P1-S06-T02", "name": "Focusing/ concentrating collectors", "paper": "P1", "sort": 2}
+{"id": "P1-S06-T02-ST04", "level": "subtopic", "parent_id": "P1-S06-T02", "name": "Collector efficiency", "paper": "P1", "sort": 3}
+{"id": "P1-S06-T03", "level": "topic", "parent_id": "P1-S06", "name": "Solar Thermal Energy Storage", "paper": "P1", "sort": 2}
+{"id": "P1-S06-T03-ST01", "level": "subtopic", "parent_id": "P1-S06-T03", "name": "Solar Thermal Energy Storage", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T03-ST02", "level": "subtopic", "parent_id": "P1-S06-T03", "name": "Sensible heat storage", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T03-ST03", "level": "subtopic", "parent_id": "P1-S06-T03", "name": "Latent heat storage", "paper": "P1", "sort": 2}
+{"id": "P1-S06-T03-ST04", "level": "subtopic", "parent_id": "P1-S06-T03", "name": "Thermochemical storage", "paper": "P1", "sort": 3}
+{"id": "P1-S06-T04", "level": "topic", "parent_id": "P1-S06", "name": "Applications \u2013 heating, cooling and Power Generation", "paper": "P1", "sort": 3}
+{"id": "P1-S06-T04-ST01", "level": "subtopic", "parent_id": "P1-S06-T04", "name": "Applications \u2013 heating, cooling and Power Generation", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T04-ST02", "level": "subtopic", "parent_id": "P1-S06-T04", "name": "Solar water heating", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T04-ST03", "level": "subtopic", "parent_id": "P1-S06-T04", "name": "Solar cooling", "paper": "P1", "sort": 2}
+{"id": "P1-S06-T04-ST04", "level": "subtopic", "parent_id": "P1-S06-T04", "name": "Solar thermal power generation", "paper": "P1", "sort": 3}
+{"id": "P1-S06-T05", "level": "topic", "parent_id": "P1-S06", "name": "Solar Photovoltaic Conversion", "paper": "P1", "sort": 4}
+{"id": "P1-S06-T05-ST01", "level": "subtopic", "parent_id": "P1-S06-T05", "name": "Solar Photovoltaic Conversion", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T05-ST02", "level": "subtopic", "parent_id": "P1-S06-T05", "name": "Solar cell working principle", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T05-ST03", "level": "subtopic", "parent_id": "P1-S06-T05", "name": "PV module and array", "paper": "P1", "sort": 2}
+{"id": "P1-S06-T05-ST04", "level": "subtopic", "parent_id": "P1-S06-T05", "name": "PV efficiency", "paper": "P1", "sort": 3}
+{"id": "P1-S06-T06", "level": "topic", "parent_id": "P1-S06", "name": "Harnessing of Wind Energy, Bio-mass and Tidal Energy \u2013 Methods and Applications", "paper": "P1", "sort": 5}
+{"id": "P1-S06-T06-ST01", "level": "subtopic", "parent_id": "P1-S06-T06", "name": "Harnessing of Wind Energy, Bio-mass and Tidal Energy \u2013 Methods and Applications", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T06-ST02", "level": "subtopic", "parent_id": "P1-S06-T06", "name": "Wind energy conversion and turbines", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T06-ST03", "level": "subtopic", "parent_id": "P1-S06-T06", "name": "Biomass energy conversion", "paper": "P1", "sort": 2}
+{"id": "P1-S06-T06-ST04", "level": "subtopic", "parent_id": "P1-S06-T06", "name": "Tidal energy", "paper": "P1", "sort": 3}
+{"id": "P1-S06-T07", "level": "topic", "parent_id": "P1-S06", "name": "Working principles of Fuel Cells", "paper": "P1", "sort": 6}
+{"id": "P1-S06-T07-ST01", "level": "subtopic", "parent_id": "P1-S06-T07", "name": "Working principles of Fuel Cells", "paper": "P1", "sort": 0}
+{"id": "P1-S06-T07-ST02", "level": "subtopic", "parent_id": "P1-S06-T07", "name": "PEM fuel cell", "paper": "P1", "sort": 1}
+{"id": "P1-S06-T07-ST03", "level": "subtopic", "parent_id": "P1-S06-T07", "name": "Fuel cell efficiency and applications", "paper": "P1", "sort": 2}
+{"id": "P2", "level": "paper", "parent_id": null, "name": "Paper II", "paper": "P2", "sort": 1}
+{"id": "P2-S01", "level": "subject", "parent_id": "P2", "name": "Engineering Mechanics", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T01", "level": "topic", "parent_id": "P2-S01", "name": "Analysis of System of Forces", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T01-ST01", "level": "subtopic", "parent_id": "P2-S01-T01", "name": "Analysis of System of Forces", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T01-ST02", "level": "subtopic", "parent_id": "P2-S01-T01", "name": "Resultant of coplanar force systems", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T01-ST03", "level": "subtopic", "parent_id": "P2-S01-T01", "name": "Equilibrium of forces", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T01-ST04", "level": "subtopic", "parent_id": "P2-S01-T01", "name": "Moments and couples", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T02", "level": "topic", "parent_id": "P2-S01", "name": "Friction", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T02-ST01", "level": "subtopic", "parent_id": "P2-S01-T02", "name": "Friction", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T02-ST02", "level": "subtopic", "parent_id": "P2-S01-T02", "name": "Limiting friction and coefficient of friction", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T02-ST03", "level": "subtopic", "parent_id": "P2-S01-T02", "name": "Inclined plane", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T02-ST04", "level": "subtopic", "parent_id": "P2-S01-T02", "name": "Wedge and ladder friction", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T02-ST05", "level": "subtopic", "parent_id": "P2-S01-T02", "name": "Belt and rope friction", "paper": "P2", "sort": 4}
+{"id": "P2-S01-T03", "level": "topic", "parent_id": "P2-S01", "name": "Centroid and Centre of Gravity", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T03-ST01", "level": "subtopic", "parent_id": "P2-S01-T03", "name": "Centroid and Centre of Gravity", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T03-ST02", "level": "subtopic", "parent_id": "P2-S01-T03", "name": "Centroid of areas and lines", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T03-ST03", "level": "subtopic", "parent_id": "P2-S01-T03", "name": "Centre of gravity of solids", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T03-ST04", "level": "subtopic", "parent_id": "P2-S01-T03", "name": "Pappus theorems", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T04", "level": "topic", "parent_id": "P2-S01", "name": "Dynamics", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T04-ST01", "level": "subtopic", "parent_id": "P2-S01-T04", "name": "Dynamics", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T04-ST02", "level": "subtopic", "parent_id": "P2-S01-T04", "name": "Kinematics and kinetics of particles", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T04-ST03", "level": "subtopic", "parent_id": "P2-S01-T04", "name": "Newton's laws of motion", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T04-ST04", "level": "subtopic", "parent_id": "P2-S01-T04", "name": "Work-energy and impulse-momentum", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T04-ST05", "level": "subtopic", "parent_id": "P2-S01-T04", "name": "D'Alembert's principle", "paper": "P2", "sort": 4}
+{"id": "P2-S01-T05", "level": "topic", "parent_id": "P2-S01", "name": "Stresses and Strains-Compound Stresses and Strains", "paper": "P2", "sort": 4}
+{"id": "P2-S01-T05-ST01", "level": "subtopic", "parent_id": "P2-S01-T05", "name": "Stresses and Strains-Compound Stresses and Strains", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T05-ST02", "level": "subtopic", "parent_id": "P2-S01-T05", "name": "Axial stress and strain", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T05-ST03", "level": "subtopic", "parent_id": "P2-S01-T05", "name": "Principal stresses and principal planes", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T05-ST04", "level": "subtopic", "parent_id": "P2-S01-T05", "name": "Maximum shear stress", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T05-ST05", "level": "subtopic", "parent_id": "P2-S01-T05", "name": "Mohr's circle", "paper": "P2", "sort": 4}
+{"id": "P2-S01-T05-ST06", "level": "subtopic", "parent_id": "P2-S01-T05", "name": "Poisson's ratio and volumetric strain", "paper": "P2", "sort": 5}
+{"id": "P2-S01-T06", "level": "topic", "parent_id": "P2-S01", "name": "Bending Moment and Shear Force Diagrams", "paper": "P2", "sort": 5}
+{"id": "P2-S01-T06-ST01", "level": "subtopic", "parent_id": "P2-S01-T06", "name": "Bending Moment and Shear Force Diagrams", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T06-ST02", "level": "subtopic", "parent_id": "P2-S01-T06", "name": "Simply supported and cantilever beams", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T06-ST03", "level": "subtopic", "parent_id": "P2-S01-T06", "name": "Point loads and UDL", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T06-ST04", "level": "subtopic", "parent_id": "P2-S01-T06", "name": "Point of contraflexure", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T07", "level": "topic", "parent_id": "P2-S01", "name": "Theory of Bending Stresses- Slope and deflection-Torsion", "paper": "P2", "sort": 6}
+{"id": "P2-S01-T07-ST01", "level": "subtopic", "parent_id": "P2-S01-T07", "name": "Theory of Bending Stresses- Slope and deflection-Torsion", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T07-ST02", "level": "subtopic", "parent_id": "P2-S01-T07", "name": "Bending stress formula and section modulus", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T07-ST03", "level": "subtopic", "parent_id": "P2-S01-T07", "name": "Slope and deflection of beams", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T07-ST04", "level": "subtopic", "parent_id": "P2-S01-T07", "name": "Torsion of circular shafts", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T07-ST05", "level": "subtopic", "parent_id": "P2-S01-T07", "name": "Combined bending and torsion", "paper": "P2", "sort": 4}
+{"id": "P2-S01-T08", "level": "topic", "parent_id": "P2-S01", "name": "Thin and thick Cylinders, Spheres", "paper": "P2", "sort": 7}
+{"id": "P2-S01-T08-ST01", "level": "subtopic", "parent_id": "P2-S01-T08", "name": "Thin and thick Cylinders, Spheres", "paper": "P2", "sort": 0}
+{"id": "P2-S01-T08-ST02", "level": "subtopic", "parent_id": "P2-S01-T08", "name": "Thin cylindrical pressure vessels", "paper": "P2", "sort": 1}
+{"id": "P2-S01-T08-ST03", "level": "subtopic", "parent_id": "P2-S01-T08", "name": "Thin spherical shells", "paper": "P2", "sort": 2}
+{"id": "P2-S01-T08-ST04", "level": "subtopic", "parent_id": "P2-S01-T08", "name": "Thick cylinders, Lame's equation", "paper": "P2", "sort": 3}
+{"id": "P2-S01-T08-ST05", "level": "subtopic", "parent_id": "P2-S01-T08", "name": "Compound cylinders", "paper": "P2", "sort": 4}
+{"id": "P2-S02", "level": "subject", "parent_id": "P2", "name": "Engineering Materials", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T01", "level": "topic", "parent_id": "P2-S02", "name": "Basic Crystallography", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T01-ST01", "level": "subtopic", "parent_id": "P2-S02-T01", "name": "Basic Crystallography", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T01-ST02", "level": "subtopic", "parent_id": "P2-S02-T01", "name": "Crystal systems and lattices", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T01-ST03", "level": "subtopic", "parent_id": "P2-S02-T01", "name": "Miller indices", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T01-ST04", "level": "subtopic", "parent_id": "P2-S02-T01", "name": "Crystal defects", "paper": "P2", "sort": 3}
+{"id": "P2-S02-T01-ST05", "level": "subtopic", "parent_id": "P2-S02-T01", "name": "Atomic packing factor", "paper": "P2", "sort": 4}
+{"id": "P2-S02-T02", "level": "topic", "parent_id": "P2-S02", "name": "Alloys and Phase diagrams", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T02-ST01", "level": "subtopic", "parent_id": "P2-S02-T02", "name": "Alloys and Phase diagrams", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T02-ST02", "level": "subtopic", "parent_id": "P2-S02-T02", "name": "Binary phase diagrams", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T02-ST03", "level": "subtopic", "parent_id": "P2-S02-T02", "name": "Iron-carbon diagram", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T02-ST04", "level": "subtopic", "parent_id": "P2-S02-T02", "name": "Lever rule", "paper": "P2", "sort": 3}
+{"id": "P2-S02-T02-ST05", "level": "subtopic", "parent_id": "P2-S02-T02", "name": "Microconstituents", "paper": "P2", "sort": 4}
+{"id": "P2-S02-T03", "level": "topic", "parent_id": "P2-S02", "name": "Heat Treatment", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T03-ST01", "level": "subtopic", "parent_id": "P2-S02-T03", "name": "Heat Treatment", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T03-ST02", "level": "subtopic", "parent_id": "P2-S02-T03", "name": "Annealing and normalizing", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T03-ST03", "level": "subtopic", "parent_id": "P2-S02-T03", "name": "Quenching and tempering", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T03-ST04", "level": "subtopic", "parent_id": "P2-S02-T03", "name": "Case hardening", "paper": "P2", "sort": 3}
+{"id": "P2-S02-T03-ST05", "level": "subtopic", "parent_id": "P2-S02-T03", "name": "TTT/CCT diagrams", "paper": "P2", "sort": 4}
+{"id": "P2-S02-T04", "level": "topic", "parent_id": "P2-S02", "name": "Ferrous and Non Ferrous Metals", "paper": "P2", "sort": 3}
+{"id": "P2-S02-T04-ST01", "level": "subtopic", "parent_id": "P2-S02-T04", "name": "Ferrous and Non Ferrous Metals", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T04-ST02", "level": "subtopic", "parent_id": "P2-S02-T04", "name": "Steel and cast iron", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T04-ST03", "level": "subtopic", "parent_id": "P2-S02-T04", "name": "Aluminium alloys", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T04-ST04", "level": "subtopic", "parent_id": "P2-S02-T04", "name": "Copper and copper alloys", "paper": "P2", "sort": 3}
+{"id": "P2-S02-T04-ST05", "level": "subtopic", "parent_id": "P2-S02-T04", "name": "Titanium and magnesium alloys", "paper": "P2", "sort": 4}
+{"id": "P2-S02-T05", "level": "topic", "parent_id": "P2-S02", "name": "Non metallic materials", "paper": "P2", "sort": 4}
+{"id": "P2-S02-T05-ST01", "level": "subtopic", "parent_id": "P2-S02-T05", "name": "Non metallic materials", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T05-ST02", "level": "subtopic", "parent_id": "P2-S02-T05", "name": "Ceramics", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T05-ST03", "level": "subtopic", "parent_id": "P2-S02-T05", "name": "Polymers", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T05-ST04", "level": "subtopic", "parent_id": "P2-S02-T05", "name": "Composites", "paper": "P2", "sort": 3}
+{"id": "P2-S02-T05-ST05", "level": "subtopic", "parent_id": "P2-S02-T05", "name": "Glass and refractories", "paper": "P2", "sort": 4}
+{"id": "P2-S02-T06", "level": "topic", "parent_id": "P2-S02", "name": "Basics of Nano-materials", "paper": "P2", "sort": 5}
+{"id": "P2-S02-T06-ST01", "level": "subtopic", "parent_id": "P2-S02-T06", "name": "Basics of Nano-materials", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T06-ST02", "level": "subtopic", "parent_id": "P2-S02-T06", "name": "Nanoparticles and synthesis", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T06-ST03", "level": "subtopic", "parent_id": "P2-S02-T06", "name": "Properties of nanomaterials", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T07", "level": "topic", "parent_id": "P2-S02", "name": "Mechanical Properties and Testing", "paper": "P2", "sort": 6}
+{"id": "P2-S02-T07-ST01", "level": "subtopic", "parent_id": "P2-S02-T07", "name": "Mechanical Properties and Testing", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T07-ST02", "level": "subtopic", "parent_id": "P2-S02-T07", "name": "Tensile and compression tests", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T07-ST03", "level": "subtopic", "parent_id": "P2-S02-T07", "name": "Hardness testing", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T07-ST04", "level": "subtopic", "parent_id": "P2-S02-T07", "name": "Impact testing", "paper": "P2", "sort": 3}
+{"id": "P2-S02-T07-ST05", "level": "subtopic", "parent_id": "P2-S02-T07", "name": "Fatigue and creep testing", "paper": "P2", "sort": 4}
+{"id": "P2-S02-T08", "level": "topic", "parent_id": "P2-S02", "name": "Corrosion prevention and control", "paper": "P2", "sort": 7}
+{"id": "P2-S02-T08-ST01", "level": "subtopic", "parent_id": "P2-S02-T08", "name": "Corrosion prevention and control", "paper": "P2", "sort": 0}
+{"id": "P2-S02-T08-ST02", "level": "subtopic", "parent_id": "P2-S02-T08", "name": "Electrochemical corrosion", "paper": "P2", "sort": 1}
+{"id": "P2-S02-T08-ST03", "level": "subtopic", "parent_id": "P2-S02-T08", "name": "Pitting and stress corrosion", "paper": "P2", "sort": 2}
+{"id": "P2-S02-T08-ST04", "level": "subtopic", "parent_id": "P2-S02-T08", "name": "Protective coatings and cathodic protection", "paper": "P2", "sort": 3}
+{"id": "P2-S03", "level": "subject", "parent_id": "P2", "name": "Mechanisms and Machines", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T01", "level": "topic", "parent_id": "P2-S03", "name": "Types of Kinematics Pair", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T01-ST01", "level": "subtopic", "parent_id": "P2-S03-T01", "name": "Types of Kinematics Pair", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T01-ST02", "level": "subtopic", "parent_id": "P2-S03-T01", "name": "Lower and higher pairs", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T01-ST03", "level": "subtopic", "parent_id": "P2-S03-T01", "name": "Revolute, prismatic, cam and gear pairs", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T02", "level": "topic", "parent_id": "P2-S03", "name": "Mobility", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T02-ST01", "level": "subtopic", "parent_id": "P2-S03-T02", "name": "Mobility", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T02-ST02", "level": "subtopic", "parent_id": "P2-S03-T02", "name": "Kutzbach criterion", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T02-ST03", "level": "subtopic", "parent_id": "P2-S03-T02", "name": "Gruebler condition", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T02-ST04", "level": "subtopic", "parent_id": "P2-S03-T02", "name": "Overconstrained mechanisms", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T03", "level": "topic", "parent_id": "P2-S03", "name": "Inversions", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T03-ST01", "level": "subtopic", "parent_id": "P2-S03-T03", "name": "Inversions", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T03-ST02", "level": "subtopic", "parent_id": "P2-S03-T03", "name": "Four-bar linkage inversions", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T03-ST03", "level": "subtopic", "parent_id": "P2-S03-T03", "name": "Slider-crank inversions", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T03-ST04", "level": "subtopic", "parent_id": "P2-S03-T03", "name": "Quick return mechanisms", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T04", "level": "topic", "parent_id": "P2-S03", "name": "Kinematic Analysis", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T04-ST01", "level": "subtopic", "parent_id": "P2-S03-T04", "name": "Kinematic Analysis", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T04-ST02", "level": "subtopic", "parent_id": "P2-S03-T04", "name": "Degree of freedom", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T04-ST03", "level": "subtopic", "parent_id": "P2-S03-T04", "name": "Assur groups", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T04-ST04", "level": "subtopic", "parent_id": "P2-S03-T04", "name": "Graphical and analytical methods", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T05", "level": "topic", "parent_id": "P2-S03", "name": "Velocity and Acceleration Analysis of Planar Mechanisms", "paper": "P2", "sort": 4}
+{"id": "P2-S03-T05-ST01", "level": "subtopic", "parent_id": "P2-S03-T05", "name": "Velocity and Acceleration Analysis of Planar Mechanisms", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T05-ST02", "level": "subtopic", "parent_id": "P2-S03-T05", "name": "Relative velocity method", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T05-ST03", "level": "subtopic", "parent_id": "P2-S03-T05", "name": "Instantaneous centre method", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T05-ST04", "level": "subtopic", "parent_id": "P2-S03-T05", "name": "Coriolis acceleration", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T06", "level": "topic", "parent_id": "P2-S03", "name": "CAMs with uniform acceleration and retardation, cycloidal motion, oscillating followers", "paper": "P2", "sort": 5}
+{"id": "P2-S03-T06-ST01", "level": "subtopic", "parent_id": "P2-S03-T06", "name": "CAMs with uniform acceleration and retardation, cycloidal motion, oscillating followers", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T06-ST02", "level": "subtopic", "parent_id": "P2-S03-T06", "name": "Cam profiles and displacement diagrams", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T06-ST03", "level": "subtopic", "parent_id": "P2-S03-T06", "name": "Uniform acceleration and retardation", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T06-ST04", "level": "subtopic", "parent_id": "P2-S03-T06", "name": "Cycloidal motion", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T06-ST05", "level": "subtopic", "parent_id": "P2-S03-T06", "name": "Oscillating and translating followers", "paper": "P2", "sort": 4}
+{"id": "P2-S03-T06-ST06", "level": "subtopic", "parent_id": "P2-S03-T06", "name": "Pressure angle and undercutting", "paper": "P2", "sort": 5}
+{"id": "P2-S03-T07", "level": "topic", "parent_id": "P2-S03", "name": "Vibrations \u2013Free and forced vibration of undamped and damped SDOF systems, Transmissibility Ratio, Vibration Isolation, Critical Speed of Shafts", "paper": "P2", "sort": 6}
+{"id": "P2-S03-T07-ST01", "level": "subtopic", "parent_id": "P2-S03-T07", "name": "Vibrations \u2013Free and forced vibration of undamped and damped SDOF systems, Transmissibility Ratio, Vibration Isolation, Critical Speed of Shafts", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T07-ST02", "level": "subtopic", "parent_id": "P2-S03-T07", "name": "Free undamped vibration", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T07-ST03", "level": "subtopic", "parent_id": "P2-S03-T07", "name": "Free damped vibration", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T07-ST04", "level": "subtopic", "parent_id": "P2-S03-T07", "name": "Forced vibration and resonance", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T07-ST05", "level": "subtopic", "parent_id": "P2-S03-T07", "name": "Transmissibility ratio", "paper": "P2", "sort": 4}
+{"id": "P2-S03-T07-ST06", "level": "subtopic", "parent_id": "P2-S03-T07", "name": "Vibration isolation", "paper": "P2", "sort": 5}
+{"id": "P2-S03-T07-ST07", "level": "subtopic", "parent_id": "P2-S03-T07", "name": "Critical speed of shafts and whirling", "paper": "P2", "sort": 6}
+{"id": "P2-S03-T08", "level": "topic", "parent_id": "P2-S03", "name": "Gears \u2013 Geometry of tooth profiles, Law of gearing, Involute profile, Interference, Helical, Spiral and Worm Gears, Gear Trains- Simple, compound and Epicyclic", "paper": "P2", "sort": 7}
+{"id": "P2-S03-T08-ST01", "level": "subtopic", "parent_id": "P2-S03-T08", "name": "Gears \u2013 Geometry of tooth profiles, Law of gearing, Involute profile, Interference, Helical, Spiral and Worm Gears, Gear Trains- Simple, compound and Epicyclic", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T08-ST02", "level": "subtopic", "parent_id": "P2-S03-T08", "name": "Law of gearing", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T08-ST03", "level": "subtopic", "parent_id": "P2-S03-T08", "name": "Involute tooth profile", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T08-ST04", "level": "subtopic", "parent_id": "P2-S03-T08", "name": "Interference and minimum teeth", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T08-ST05", "level": "subtopic", "parent_id": "P2-S03-T08", "name": "Helical, spiral and worm gears", "paper": "P2", "sort": 4}
+{"id": "P2-S03-T08-ST06", "level": "subtopic", "parent_id": "P2-S03-T08", "name": "Simple and compound gear trains", "paper": "P2", "sort": 5}
+{"id": "P2-S03-T08-ST07", "level": "subtopic", "parent_id": "P2-S03-T08", "name": "Epicyclic gear trains", "paper": "P2", "sort": 6}
+{"id": "P2-S03-T09", "level": "topic", "parent_id": "P2-S03", "name": "Dynamic Analysis \u2013 Slider \u2013crank mechanisms, turning moment computations, balancing of Revolving & Reciprocating masses", "paper": "P2", "sort": 8}
+{"id": "P2-S03-T09-ST01", "level": "subtopic", "parent_id": "P2-S03-T09", "name": "Dynamic Analysis \u2013 Slider \u2013crank mechanisms, turning moment computations, balancing of Revolving & Reciprocating masses", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T09-ST02", "level": "subtopic", "parent_id": "P2-S03-T09", "name": "Slider-crank dynamics and inertia forces", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T09-ST03", "level": "subtopic", "parent_id": "P2-S03-T09", "name": "Turning moment diagram and flywheel", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T09-ST04", "level": "subtopic", "parent_id": "P2-S03-T09", "name": "Balancing of revolving masses", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T09-ST05", "level": "subtopic", "parent_id": "P2-S03-T09", "name": "Balancing of reciprocating masses", "paper": "P2", "sort": 4}
+{"id": "P2-S03-T09-ST06", "level": "subtopic", "parent_id": "P2-S03-T09", "name": "Primary and secondary balancing", "paper": "P2", "sort": 5}
+{"id": "P2-S03-T10", "level": "topic", "parent_id": "P2-S03", "name": "Gyroscopes \u2013Effect of Gyroscopic couple on automobiles, ships and aircrafts", "paper": "P2", "sort": 9}
+{"id": "P2-S03-T10-ST01", "level": "subtopic", "parent_id": "P2-S03-T10", "name": "Gyroscopes \u2013Effect of Gyroscopic couple on automobiles, ships and aircrafts", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T10-ST02", "level": "subtopic", "parent_id": "P2-S03-T10", "name": "Gyroscopic couple", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T10-ST03", "level": "subtopic", "parent_id": "P2-S03-T10", "name": "Effect on automobiles", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T10-ST04", "level": "subtopic", "parent_id": "P2-S03-T10", "name": "Effect on ships", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T10-ST05", "level": "subtopic", "parent_id": "P2-S03-T10", "name": "Effect on aircrafts", "paper": "P2", "sort": 4}
+{"id": "P2-S03-T11", "level": "topic", "parent_id": "P2-S03", "name": "Governors", "paper": "P2", "sort": 10}
+{"id": "P2-S03-T11-ST01", "level": "subtopic", "parent_id": "P2-S03-T11", "name": "Governors", "paper": "P2", "sort": 0}
+{"id": "P2-S03-T11-ST02", "level": "subtopic", "parent_id": "P2-S03-T11", "name": "Centrifugal governors", "paper": "P2", "sort": 1}
+{"id": "P2-S03-T11-ST03", "level": "subtopic", "parent_id": "P2-S03-T11", "name": "Porter and Proell governors", "paper": "P2", "sort": 2}
+{"id": "P2-S03-T11-ST04", "level": "subtopic", "parent_id": "P2-S03-T11", "name": "Hartnell and Hartung governors", "paper": "P2", "sort": 3}
+{"id": "P2-S03-T11-ST05", "level": "subtopic", "parent_id": "P2-S03-T11", "name": "Stability and sensitiveness", "paper": "P2", "sort": 4}
+{"id": "P2-S04", "level": "subject", "parent_id": "P2", "name": "Design of Machine Elements", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T01", "level": "topic", "parent_id": "P2-S04", "name": "Design for static and dynamic loading", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T01-ST01", "level": "subtopic", "parent_id": "P2-S04-T01", "name": "Design for static and dynamic loading", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T01-ST02", "level": "subtopic", "parent_id": "P2-S04-T01", "name": "Static load design", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T01-ST03", "level": "subtopic", "parent_id": "P2-S04-T01", "name": "Dynamic and shock loading", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T01-ST04", "level": "subtopic", "parent_id": "P2-S04-T01", "name": "Stress concentration", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T01-ST05", "level": "subtopic", "parent_id": "P2-S04-T01", "name": "Factor of safety", "paper": "P2", "sort": 4}
+{"id": "P2-S04-T02", "level": "topic", "parent_id": "P2-S04", "name": "failure theories", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T02-ST01", "level": "subtopic", "parent_id": "P2-S04-T02", "name": "failure theories", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T02-ST02", "level": "subtopic", "parent_id": "P2-S04-T02", "name": "Maximum principal stress theory", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T02-ST03", "level": "subtopic", "parent_id": "P2-S04-T02", "name": "Maximum shear stress theory", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T02-ST04", "level": "subtopic", "parent_id": "P2-S04-T02", "name": "Maximum distortion energy (von Mises) theory", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T02-ST05", "level": "subtopic", "parent_id": "P2-S04-T02", "name": "Rankine, Guest and Haigh diagrams", "paper": "P2", "sort": 4}
+{"id": "P2-S04-T03", "level": "topic", "parent_id": "P2-S04", "name": "fatigue strength and the S-N diagram", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T03-ST01", "level": "subtopic", "parent_id": "P2-S04-T03", "name": "fatigue strength and the S-N diagram", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T03-ST02", "level": "subtopic", "parent_id": "P2-S04-T03", "name": "S-N curve and endurance limit", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T03-ST03", "level": "subtopic", "parent_id": "P2-S04-T03", "name": "Fatigue stress concentration", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T03-ST04", "level": "subtopic", "parent_id": "P2-S04-T03", "name": "Gerber, Goodman and Soderberg criteria", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T03-ST05", "level": "subtopic", "parent_id": "P2-S04-T03", "name": "Fatigue under fluctuating stresses", "paper": "P2", "sort": 4}
+{"id": "P2-S04-T04", "level": "topic", "parent_id": "P2-S04", "name": "principles of the design of machine elements such as riveted, welded and bolted joints", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T04-ST01", "level": "subtopic", "parent_id": "P2-S04-T04", "name": "principles of the design of machine elements such as riveted, welded and bolted joints", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T04-ST02", "level": "subtopic", "parent_id": "P2-S04-T04", "name": "Riveted joints", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T04-ST03", "level": "subtopic", "parent_id": "P2-S04-T04", "name": "Welded joints", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T04-ST04", "level": "subtopic", "parent_id": "P2-S04-T04", "name": "Bolted joints and threaded fasteners", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T05", "level": "topic", "parent_id": "P2-S04", "name": "Shafts", "paper": "P2", "sort": 4}
+{"id": "P2-S04-T05-ST01", "level": "subtopic", "parent_id": "P2-S04-T05", "name": "Shafts", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T05-ST02", "level": "subtopic", "parent_id": "P2-S04-T05", "name": "Solid and hollow shafts", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T05-ST03", "level": "subtopic", "parent_id": "P2-S04-T05", "name": "ASME shaft design code", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T05-ST04", "level": "subtopic", "parent_id": "P2-S04-T05", "name": "Combined shock and fatigue factors", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T05-ST05", "level": "subtopic", "parent_id": "P2-S04-T05", "name": "Keys and splines", "paper": "P2", "sort": 4}
+{"id": "P2-S04-T06", "level": "topic", "parent_id": "P2-S04", "name": "Spur gears", "paper": "P2", "sort": 5}
+{"id": "P2-S04-T06-ST01", "level": "subtopic", "parent_id": "P2-S04-T06", "name": "Spur gears", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T06-ST02", "level": "subtopic", "parent_id": "P2-S04-T06", "name": "Gear tooth strength, Lewis equation", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T06-ST03", "level": "subtopic", "parent_id": "P2-S04-T06", "name": "Dynamic load on gears", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T06-ST04", "level": "subtopic", "parent_id": "P2-S04-T06", "name": "AGMA gear design", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T07", "level": "topic", "parent_id": "P2-S04", "name": "rolling and sliding contact bearings", "paper": "P2", "sort": 6}
+{"id": "P2-S04-T07-ST01", "level": "subtopic", "parent_id": "P2-S04-T07", "name": "rolling and sliding contact bearings", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T07-ST02", "level": "subtopic", "parent_id": "P2-S04-T07", "name": "Ball and roller bearings", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T07-ST03", "level": "subtopic", "parent_id": "P2-S04-T07", "name": "Bearing life and reliability (L10 life)", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T07-ST04", "level": "subtopic", "parent_id": "P2-S04-T07", "name": "Journal bearings and hydrodynamic lubrication", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T08", "level": "topic", "parent_id": "P2-S04", "name": "Brakes and Clutches", "paper": "P2", "sort": 7}
+{"id": "P2-S04-T08-ST01", "level": "subtopic", "parent_id": "P2-S04-T08", "name": "Brakes and Clutches", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T08-ST02", "level": "subtopic", "parent_id": "P2-S04-T08", "name": "Block and band brakes", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T08-ST03", "level": "subtopic", "parent_id": "P2-S04-T08", "name": "Disc brakes", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T08-ST04", "level": "subtopic", "parent_id": "P2-S04-T08", "name": "Friction clutches", "paper": "P2", "sort": 3}
+{"id": "P2-S04-T08-ST05", "level": "subtopic", "parent_id": "P2-S04-T08", "name": "Torque and heat dissipation", "paper": "P2", "sort": 4}
+{"id": "P2-S04-T09", "level": "topic", "parent_id": "P2-S04", "name": "flywheels", "paper": "P2", "sort": 8}
+{"id": "P2-S04-T09-ST01", "level": "subtopic", "parent_id": "P2-S04-T09", "name": "flywheels", "paper": "P2", "sort": 0}
+{"id": "P2-S04-T09-ST02", "level": "subtopic", "parent_id": "P2-S04-T09", "name": "Flywheel energy storage", "paper": "P2", "sort": 1}
+{"id": "P2-S04-T09-ST03", "level": "subtopic", "parent_id": "P2-S04-T09", "name": "Coefficient of fluctuation of speed", "paper": "P2", "sort": 2}
+{"id": "P2-S04-T09-ST04", "level": "subtopic", "parent_id": "P2-S04-T09", "name": "Flywheel rim design", "paper": "P2", "sort": 3}
+{"id": "P2-S05", "level": "subject", "parent_id": "P2", "name": "Manufacturing, Industrial and Maintenance Engineering", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T01", "level": "topic", "parent_id": "P2-S05", "name": "Metal casting", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T01-ST01", "level": "subtopic", "parent_id": "P2-S05-T01", "name": "Metal casting", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T01-ST02", "level": "subtopic", "parent_id": "P2-S05-T01", "name": "Casting processes", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T01-ST03", "level": "subtopic", "parent_id": "P2-S05-T01", "name": "Moulding and cores", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T01-ST04", "level": "subtopic", "parent_id": "P2-S05-T01", "name": "Gating and risering", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T01-ST05", "level": "subtopic", "parent_id": "P2-S05-T01", "name": "Casting defects", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T02", "level": "topic", "parent_id": "P2-S05", "name": "Metal forming", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T02-ST01", "level": "subtopic", "parent_id": "P2-S05-T02", "name": "Metal forming", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T02-ST02", "level": "subtopic", "parent_id": "P2-S05-T02", "name": "Rolling", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T02-ST03", "level": "subtopic", "parent_id": "P2-S05-T02", "name": "Forging", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T02-ST04", "level": "subtopic", "parent_id": "P2-S05-T02", "name": "Extrusion and drawing", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T02-ST05", "level": "subtopic", "parent_id": "P2-S05-T02", "name": "Sheet metal forming and deep drawing", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T03", "level": "topic", "parent_id": "P2-S05", "name": "Metal Joining", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T03-ST01", "level": "subtopic", "parent_id": "P2-S05-T03", "name": "Metal Joining", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T03-ST02", "level": "subtopic", "parent_id": "P2-S05-T03", "name": "Arc, gas and resistance welding", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T03-ST03", "level": "subtopic", "parent_id": "P2-S05-T03", "name": "Brazing and soldering", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T03-ST04", "level": "subtopic", "parent_id": "P2-S05-T03", "name": "Weldability and weld defects", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T04", "level": "topic", "parent_id": "P2-S05", "name": "Machining and machine tool operations", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T04-ST01", "level": "subtopic", "parent_id": "P2-S05-T04", "name": "Machining and machine tool operations", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T04-ST02", "level": "subtopic", "parent_id": "P2-S05-T04", "name": "Turning, milling, drilling and grinding", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T04-ST03", "level": "subtopic", "parent_id": "P2-S05-T04", "name": "Tool geometry and cutting forces", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T04-ST04", "level": "subtopic", "parent_id": "P2-S05-T04", "name": "Machinability and tool life", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T04-ST05", "level": "subtopic", "parent_id": "P2-S05-T04", "name": "Taylor's tool life equation", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T05", "level": "topic", "parent_id": "P2-S05", "name": "Limits, fits and tolerances", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T05-ST01", "level": "subtopic", "parent_id": "P2-S05-T05", "name": "Limits, fits and tolerances", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T05-ST02", "level": "subtopic", "parent_id": "P2-S05-T05", "name": "ISO system of limits and fits", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T05-ST03", "level": "subtopic", "parent_id": "P2-S05-T05", "name": "Types of fits", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T05-ST04", "level": "subtopic", "parent_id": "P2-S05-T05", "name": "Tolerance stack-up", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T06", "level": "topic", "parent_id": "P2-S05", "name": "Metrology and inspection", "paper": "P2", "sort": 5}
+{"id": "P2-S05-T06-ST01", "level": "subtopic", "parent_id": "P2-S05-T06", "name": "Metrology and inspection", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T06-ST02", "level": "subtopic", "parent_id": "P2-S05-T06", "name": "Measurement standards and errors", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T06-ST03", "level": "subtopic", "parent_id": "P2-S05-T06", "name": "Vernier, micrometer and gauges", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T06-ST04", "level": "subtopic", "parent_id": "P2-S05-T06", "name": "Comparators", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T06-ST05", "level": "subtopic", "parent_id": "P2-S05-T06", "name": "Surface finish measurement", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T07", "level": "topic", "parent_id": "P2-S05", "name": "computer Integrated manufacturing", "paper": "P2", "sort": 6}
+{"id": "P2-S05-T07-ST01", "level": "subtopic", "parent_id": "P2-S05-T07", "name": "computer Integrated manufacturing", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T07-ST02", "level": "subtopic", "parent_id": "P2-S05-T07", "name": "CAD/CAM", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T07-ST03", "level": "subtopic", "parent_id": "P2-S05-T07", "name": "CNC programming and interpolation", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T07-ST04", "level": "subtopic", "parent_id": "P2-S05-T07", "name": "Group technology", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T07-ST05", "level": "subtopic", "parent_id": "P2-S05-T07", "name": "CIM architecture", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T08", "level": "topic", "parent_id": "P2-S05", "name": "FMS", "paper": "P2", "sort": 7}
+{"id": "P2-S05-T08-ST01", "level": "subtopic", "parent_id": "P2-S05-T08", "name": "FMS", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T08-ST02", "level": "subtopic", "parent_id": "P2-S05-T08", "name": "Flexible manufacturing system components", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T08-ST03", "level": "subtopic", "parent_id": "P2-S05-T08", "name": "Material handling and AGVs", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T09", "level": "topic", "parent_id": "P2-S05", "name": "Production planning and Control", "paper": "P2", "sort": 8}
+{"id": "P2-S05-T09-ST01", "level": "subtopic", "parent_id": "P2-S05-T09", "name": "Production planning and Control", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T09-ST02", "level": "subtopic", "parent_id": "P2-S05-T09", "name": "Routing and scheduling", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T09-ST03", "level": "subtopic", "parent_id": "P2-S05-T09", "name": "Shop floor control", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T09-ST04", "level": "subtopic", "parent_id": "P2-S05-T09", "name": "Make or buy", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T09-ST05", "level": "subtopic", "parent_id": "P2-S05-T09", "name": "Bill of materials", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T10", "level": "topic", "parent_id": "P2-S05", "name": "Inventory control and operations research - CPM-PERT", "paper": "P2", "sort": 9}
+{"id": "P2-S05-T10-ST01", "level": "subtopic", "parent_id": "P2-S05-T10", "name": "Inventory control and operations research - CPM-PERT", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T10-ST02", "level": "subtopic", "parent_id": "P2-S05-T10", "name": "EOQ and inventory models", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T10-ST03", "level": "subtopic", "parent_id": "P2-S05-T10", "name": "ABC analysis and safety stock", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T10-ST04", "level": "subtopic", "parent_id": "P2-S05-T10", "name": "Linear programming", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T10-ST05", "level": "subtopic", "parent_id": "P2-S05-T10", "name": "CPM and PERT network analysis", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T10-ST06", "level": "subtopic", "parent_id": "P2-S05-T10", "name": "Queuing theory", "paper": "P2", "sort": 5}
+{"id": "P2-S05-T11", "level": "topic", "parent_id": "P2-S05", "name": "Failure concepts and characteristics-Reliability, Failure analysis, Machine Vibration, Data acquisition, Fault Detection, Vibration Monitoring, Field Balancing of Rotors, Noise Monitoring, Wear and Debris Analysis, Signature Analysis, NDT Techniques in Condition Monitoring", "paper": "P2", "sort": 10}
+{"id": "P2-S05-T11-ST01", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Failure concepts and characteristics-Reliability, Failure analysis, Machine Vibration, Data acquisition, Fault Detection, Vibration Monitoring, Field Balancing of Rotors, Noise Monitoring, Wear and Debris Analysis, Signature Analysis, NDT Techniques in Condition Monitoring", "paper": "P2", "sort": 0}
+{"id": "P2-S05-T11-ST02", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Reliability and failure rate", "paper": "P2", "sort": 1}
+{"id": "P2-S05-T11-ST03", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Failure analysis", "paper": "P2", "sort": 2}
+{"id": "P2-S05-T11-ST04", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Machine vibration and data acquisition", "paper": "P2", "sort": 3}
+{"id": "P2-S05-T11-ST05", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Fault detection and vibration monitoring", "paper": "P2", "sort": 4}
+{"id": "P2-S05-T11-ST06", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Field balancing of rotors", "paper": "P2", "sort": 5}
+{"id": "P2-S05-T11-ST07", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Noise monitoring", "paper": "P2", "sort": 6}
+{"id": "P2-S05-T11-ST08", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Wear and debris analysis", "paper": "P2", "sort": 7}
+{"id": "P2-S05-T11-ST09", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "Signature analysis", "paper": "P2", "sort": 8}
+{"id": "P2-S05-T11-ST10", "level": "subtopic", "parent_id": "P2-S05-T11", "name": "NDT techniques in condition monitoring", "paper": "P2", "sort": 9}
+{"id": "P2-S06", "level": "subject", "parent_id": "P2", "name": "Mechatronics and Robotics", "paper": "P2", "sort": 5}
+{"id": "P2-S06-T01", "level": "topic", "parent_id": "P2-S06", "name": "Microprocessors and Microcontrollers: Architecture, programming, I/O, Computer interfacing, Programmable logic controller", "paper": "P2", "sort": 0}
+{"id": "P2-S06-T01-ST01", "level": "subtopic", "parent_id": "P2-S06-T01", "name": "Microprocessors and Microcontrollers: Architecture, programming, I/O, Computer interfacing, Programmable logic controller", "paper": "P2", "sort": 0}
+{"id": "P2-S06-T01-ST02", "level": "subtopic", "parent_id": "P2-S06-T01", "name": "Microprocessor architecture", "paper": "P2", "sort": 1}
+{"id": "P2-S06-T01-ST03", "level": "subtopic", "parent_id": "P2-S06-T01", "name": "Microcontroller architecture and programming", "paper": "P2", "sort": 2}
+{"id": "P2-S06-T01-ST04", "level": "subtopic", "parent_id": "P2-S06-T01", "name": "I/O interfacing", "paper": "P2", "sort": 3}
+{"id": "P2-S06-T01-ST05", "level": "subtopic", "parent_id": "P2-S06-T01", "name": "Programmable logic controller (PLC) and ladder logic", "paper": "P2", "sort": 4}
+{"id": "P2-S06-T02", "level": "topic", "parent_id": "P2-S06", "name": "Sensors and actuators, Piezoelectric accelerometer, Hall effect sensor, Optical Encoder, Resolver, Inductosyn, Pneumatic and Hydraulic actuators, stepper motor", "paper": "P2", "sort": 1}
+{"id": "P2-S06-T02-ST01", "level": "subtopic", "parent_id": "P2-S06-T02", "name": "Sensors and actuators, Piezoelectric accelerometer, Hall effect sensor, Optical Encoder, Resolver, Inductosyn, Pneumatic and Hydraulic actuators, stepper motor", "paper": "P2", "sort": 0}
+{"id": "P2-S06-T02-ST02", "level": "subtopic", "parent_id": "P2-S06-T02", "name": "Piezoelectric accelerometer", "paper": "P2", "sort": 1}
+{"id": "P2-S06-T02-ST03", "level": "subtopic", "parent_id": "P2-S06-T02", "name": "Hall effect sensor", "paper": "P2", "sort": 2}
+{"id": "P2-S06-T02-ST04", "level": "subtopic", "parent_id": "P2-S06-T02", "name": "Optical encoder", "paper": "P2", "sort": 3}
+{"id": "P2-S06-T02-ST05", "level": "subtopic", "parent_id": "P2-S06-T02", "name": "Resolver and Inductosyn", "paper": "P2", "sort": 4}
+{"id": "P2-S06-T02-ST06", "level": "subtopic", "parent_id": "P2-S06-T02", "name": "Pneumatic and hydraulic actuators", "paper": "P2", "sort": 5}
+{"id": "P2-S06-T02-ST07", "level": "subtopic", "parent_id": "P2-S06-T02", "name": "Stepper motor and servo motor", "paper": "P2", "sort": 6}
+{"id": "P2-S06-T03", "level": "topic", "parent_id": "P2-S06", "name": "Control Systems- Mathematical modeling of Physical systems, control signals, controllability and observability", "paper": "P2", "sort": 2}
+{"id": "P2-S06-T03-ST01", "level": "subtopic", "parent_id": "P2-S06-T03", "name": "Control Systems- Mathematical modeling of Physical systems, control signals, controllability and observability", "paper": "P2", "sort": 0}
+{"id": "P2-S06-T03-ST02", "level": "subtopic", "parent_id": "P2-S06-T03", "name": "Mathematical modelling of physical systems", "paper": "P2", "sort": 1}
+{"id": "P2-S06-T03-ST03", "level": "subtopic", "parent_id": "P2-S06-T03", "name": "Transfer functions and block diagrams", "paper": "P2", "sort": 2}
+{"id": "P2-S06-T03-ST04", "level": "subtopic", "parent_id": "P2-S06-T03", "name": "Control signals", "paper": "P2", "sort": 3}
+{"id": "P2-S06-T03-ST05", "level": "subtopic", "parent_id": "P2-S06-T03", "name": "Controllability and observability", "paper": "P2", "sort": 4}
+{"id": "P2-S06-T03-ST06", "level": "subtopic", "parent_id": "P2-S06-T03", "name": "Stability and feedback control", "paper": "P2", "sort": 5}
+{"id": "P2-S06-T04", "level": "topic", "parent_id": "P2-S06", "name": "Robotics, Robot Classification, Robot Specification, notation; Direct and Inverse Kinematics; Homogeneous Coordinates and Arm Equation of four Axis SCARA Robot", "paper": "P2", "sort": 3}
+{"id": "P2-S06-T04-ST01", "level": "subtopic", "parent_id": "P2-S06-T04", "name": "Robotics, Robot Classification, Robot Specification, notation; Direct and Inverse Kinematics; Homogeneous Coordinates and Arm Equation of four Axis SCARA Robot", "paper": "P2", "sort": 0}
+{"id": "P2-S06-T04-ST02", "level": "subtopic", "parent_id": "P2-S06-T04", "name": "Robot classification and specification", "paper": "P2", "sort": 1}
+{"id": "P2-S06-T04-ST03", "level": "subtopic", "parent_id": "P2-S06-T04", "name": "Robot notation and degrees of freedom", "paper": "P2", "sort": 2}
+{"id": "P2-S06-T04-ST04", "level": "subtopic", "parent_id": "P2-S06-T04", "name": "Direct kinematics", "paper": "P2", "sort": 3}
+{"id": "P2-S06-T04-ST05", "level": "subtopic", "parent_id": "P2-S06-T04", "name": "Inverse kinematics", "paper": "P2", "sort": 4}
+{"id": "P2-S06-T04-ST06", "level": "subtopic", "parent_id": "P2-S06-T04", "name": "Homogeneous coordinate transformation", "paper": "P2", "sort": 5}
+{"id": "P2-S06-T04-ST07", "level": "subtopic", "parent_id": "P2-S06-T04", "name": "Four-axis SCARA robot arm equation", "paper": "P2", "sort": 6}
+{"id": "OO-S01-T01-ST01", "level": "subtopic", "parent_id": null, "name": "Out of syllabus", "paper": null, "sort": 999}
