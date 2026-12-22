@@ -180,3 +180,23 @@ Owner: single user (private). Target exam: **UPSC ESE 2028** (prelims expected ~
 5. Backlinks via prep forums, YouTube, Telegram; slow (months), done by the user.
 6. Keep the practice app, answers and AI features behind login (noindex).
 - No tool can guarantee a top Google rank; only the brand-name query is realistically winnable.
+
+## 8. Problematic papers (live list; updated 2026-12-22 13:48 Colab time)
+Re-extract or gap-fix these after the Colab batch ends. Cause is a guess until diagnosed.
+| Paper | Have / expected | Issue |
+|---|---|---|
+| 2019 P2 | 25 / 150 | Severe: numbers only up to 38, so questions probably merged. Diagnose pages, then re-run. |
+| 2020 P2 | none | Run lost: runner wrapper was killed mid-paper (my mistake), output never written. Re-run queued. |
+| 2015 P2 | 55 / 120 | About half missing (numbers beyond ~67). |
+| 2013 P2 | 87 / 120 | 33 missing |
+| 2009 P2, 2010 P1 | 95 / 120 | 25 missing each, mostly 105-120 |
+| 2011 P1 / P2 | 92 / 94 of 120 | 28 / 26 missing |
+| 2012 P2 | 99 / 120 | 21 missing |
+| 2026 P2 | 122-138 / 150 | 12-28 missing (Colab run gave 122; local old run 138, merge keeps the union) |
+| 2015 P1 | 100 / 120 | 20 missing |
+| 2012 P1, 2013 P1, 2014 P1/P2, 2010 P2, 2016 P1 | 100-112 / 120 | 8-20 missing each |
+Process notes: 4 parallel runners on a 2-core Colab gave only about 1.3x speedup (CPU-bound; GPU idle at 3-20%). Do not kill a runner's wrapper while its paper runs. Speed patches applied on Colab copy only: rec_batch_num=32, PNG compress_level=1 (copy into colab_kit/extract_paper.py after verifying).
+
+### Name decision (2026-12-22)
+**CHOSEN: turboies** (domain turboies.online; styled turboIES). Meaning: turbocharger + IES = "IES, boosted".
+Checks done: web search for the exact word found nothing; no DNS record. NOT yet confirmed: registrar availability, Google search, IP India trademark search. Caution: "IES" is a trademark word in unrelated fields and can look official; fine for a private app, revisit before any public launch. Backups: cogrise, cogwright, detent.
