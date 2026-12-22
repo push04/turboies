@@ -8,7 +8,7 @@ export default function Login() {
   const [mode, setMode] = useState<'in' | 'up'>('in'); const [email, setEmail] = useState(''); const [pw, setPw] = useState('');
   const [show, setShow] = useState(false); const [pw2, setPw2] = useState(''); const [caps, setCaps] = useState(false); const [remember, setRemember] = useState(true); const idRef = useRef<HTMLInputElement>(null); const pwRef = useRef<HTMLInputElement>(null);
   const [err, setErr] = useState(''); const [info, setInfo] = useState(''); const [busy, setBusy] = useState(false); const router = useRouter();
-  useEffect(() => { const u = localStorage.getItem('turboies.user'); if (u) { setEmail(u); pwRef.current?.focus(); } else idRef.current?.focus(); }, []);
+  useEffect(() => { if (new URLSearchParams(location.search).get('mode') === 'up') setMode('up'); const u = localStorage.getItem('turboies.user'); if (u) { setEmail(u); pwRef.current?.focus(); } else idRef.current?.focus(); }, []);
   const score = (() => { let n = 0; if (pw.length >= 8) n++; if (pw.length >= 12) n++; if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) n++; if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) n++; return n; })();
   const nice = (m: string) => /invalid login/i.test(m) ? 'That username or password is not right.' : /already registered/i.test(m) ? 'An account with this name already exists. Try signing in.' : /rate limit|too many/i.test(m) ? 'Too many attempts. Wait a minute and try again.' : /fetch|network/i.test(m) ? 'No connection. Check your network.' : m;
   const go = async (e: React.FormEvent) => {
@@ -17,11 +17,14 @@ export default function Login() {
     setBusy(true);
     const sb = supabaseBrowser();
     const id = email.trim().includes('@') ? email.trim() : `${email.trim().toLowerCase()}@turboies.online`;
-    const { data, error } = mode === 'in' ? await sb.auth.signInWithPassword({ email: id, password: pw }) : await sb.auth.signUp({ email: id, password: pw });
+    if (mode === 'up') {
+      const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: email, password: pw }) });
+      if (!r.ok) { setBusy(false); return setErr((await r.json().catch(() => ({}))).error || 'Could not create the account.'); }
+    }
+    const { error } = await sb.auth.signInWithPassword({ email: id, password: pw });
     setBusy(false);
     if (error) return setErr(nice(error.message));
     if (remember) localStorage.setItem('turboies.user', email.trim()); else localStorage.removeItem('turboies.user');
-    if (mode === 'up' && !data.session) return setInfo('Account created. Check your email to confirm it, then sign in.');
     router.replace('/'); router.refresh();
   };
   return (
@@ -36,7 +39,7 @@ export default function Login() {
           <button type="button" role="tab" aria-selected={mode === 'in'} onClick={() => { setMode('in'); setErr(''); setInfo(''); }}>Sign in</button>
           <button type="button" role="tab" aria-selected={mode === 'up'} onClick={() => { setMode('up'); setErr(''); setInfo(''); }}>Create account</button>
         </div>
-        <label className="field"><span className="label">Email or username</span><input ref={idRef} className="in" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label className="field"><span className="label">{mode === 'up' ? 'Choose a username (or use your email)' : 'Email or username'}</span><input ref={idRef} className="in" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label className="field"><span className="label">Password</span>
           <span className="pwrap">
             <input ref={pwRef} className="in" type={show ? 'text' : 'password'} required minLength={8} autoComplete={mode === 'in' ? 'current-password' : 'new-password'} value={pw}
