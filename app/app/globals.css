@@ -212,3 +212,13 @@ img,svg,video,canvas,audio,table{max-width:100%}
   .lp-row{grid-template-columns:28px 1fr;row-gap:6px}.lp-row p{grid-column:2}.lp-honest{grid-template-columns:1fr}}
 @media(max-width:480px){.lp-bar{padding:12px 14px}.lp main{padding:0 14px}.lp-link{padding:0 8px}.lp-cta{padding:0 12px}.lp-actions .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.lp-art path,.lp-art circle{animation:none;stroke-dashoffset:0}}
+
+/* google button: a drawn monochrome G that traces itself on hover */
+.gbtn{width:100%;gap:12px;margin-bottom:4px}
+.gmark{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--ink);transition:background .2s,color .2s}
+.gmark svg path{stroke-dasharray:60;stroke-dashoffset:0}
+.gbtn:hover:not(:disabled) .gmark{background:var(--ink);color:var(--bg)}
+.gbtn:hover:not(:disabled) .gmark svg path{animation:gtrace .7s cubic-bezier(.5,0,.1,1)}
+@keyframes gtrace{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 14px;color:var(--mute);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
