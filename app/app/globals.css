@@ -147,3 +147,33 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 .nav a,.nav button{transition:transform .18s}.nav a:hover,.nav button:hover{transform:translateY(-2px)}
 .tabs button{position:relative}.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .25s}.tabs button[aria-selected=true]::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.sk,.skel,.rbar,.qimg,.msg .rich>*,.opt.right,.opt.wrong{animation:none}}
+
+/* attachments */
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{height:84px;max-width:140px;object-fit:cover;border:1px solid var(--line2);background:#fff}
+.thumb{position:relative;animation:pop .3s both}.thumb button{position:absolute;top:-8px;right:-8px;width:22px;height:22px;display:grid;place-items:center;background:var(--inv-bg);color:var(--inv-ink);border:0;cursor:pointer}
+
+/* ---- phones: nothing may be wider than the screen ---- */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas,audio,table{max-width:100%}
+.page,.panel,.main,.field,.msg,.rich,.opt,.row{min-width:0}
+.msg,.rich,.opt span,.panel h2 span,.empty,.err{overflow-wrap:anywhere;word-break:break-word}
+.sel,.in,.ta{max-width:100%}
+@media(max-width:600px){
+  body{font-size:15px}
+  .bar{padding:0 12px;gap:8px}.bar .t .label,.bar .email,.bar [data-email]{display:none}.bar h1{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+  .page{padding:12px}.panel{padding:14px}
+  .g4{grid-template-columns:1fr 1fr;gap:10px}.grid{gap:10px}
+  .big{font-size:38px}.unit{font-size:12px}
+  .row{grid-template-columns:52px 1fr 46px;gap:8px}
+  .panel h2{flex-wrap:wrap;gap:4px 10px}
+  .sel{width:100%!important}
+  .btn{height:44px;padding:0 14px}
+  .opt{grid-template-columns:38px 1fr auto}.opt kbd{display:none}
+  .qimg{padding:3px}
+  form[style*="flex"]{flex-wrap:wrap}form textarea.ta{flex:1 1 100%!important}
+  .thumbs img{height:64px;max-width:110px}
+  .rich table{font-size:13px}.rich .katex{font-size:1em}
+  .tabs button{font-size:14px;padding:0 6px}
+  .msg{padding-left:10px}
+}
+@media(max-width:380px){.g4{grid-template-columns:1fr}.big{font-size:34px}}

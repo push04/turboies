@@ -22,7 +22,7 @@ export default function Shell({ children, email }: { children: React.ReactNode; 
           <header className="bar">
             <div className="t"><span className="label">turboIES</span><h1>{title}</h1></div>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <span className="label" style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{email}</span>
+              <span className="label email" style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{email}</span>
               <ThemeToggle />
               <button className="icon-btn" onClick={out} aria-label="Sign out" title="Sign out"><Icon n="out" /></button>
             </div>
