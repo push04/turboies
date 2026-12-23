@@ -1,3 +1,4 @@
+import Thoughts from '../../components/Thoughts';
 import Link from 'next/link';
 import Counter from '@/components/Counter';
 import Icon from '@/components/Icon';
@@ -17,8 +18,8 @@ export default async function Dashboard() {
   ]);
   const nm = new Map<string, string>((nodes.data || []).map((x: any) => [x.id, x.name]));
   const subj = new Map<string, { n: number; g: number; c: number }>(); const tops: { id: string; sub: string; g: number; c: number }[] = [];
-  ((ts.data as any[]) || []).forEach((r) => { const k = r.subject_id || '-'; const x = subj.get(k) || { n: 0, g: 0, c: 0 }; x.n += +r.n; x.g += +r.graded; x.c += +r.correct; subj.set(k, x); if (r.topic_id && +r.graded >= 3) tops.push({ id: r.topic_id, sub: k, g: +r.graded, c: +r.correct }); });
-  const subjRows = [...subj.entries()].sort((a, b) => b[1].n - a[1].n); const weak = tops.sort((a, b) => a.c / a.g - b.c / b.g).slice(0, 5); const dueN = due.count || 0;
+  ((ts.data as any[]) || []).forEach((r) => { const k = r.subject_id || '-'; const x = subj.get(k) || { n: 0, g: 0, c: 0 }; x.n += +r.n; x.g += +r.graded; x.c += +r.correct; subj.set(k, x); if (r.topic_id && +r.graded >= 1 && +r.graded > +r.correct) tops.push({ id: r.topic_id, sub: k, g: +r.graded, c: +r.correct }); });
+  const subjRows = [...subj.entries()].sort((a, b) => b[1].n - a[1].n); const weakAll = tops.sort((a, b) => (b.g - b.c) - (a.g - a.c) || a.c / a.g - b.c / b.g); const weak = weakAll.slice(0, 5); const dueN = due.count || 0;
   const A = att.data || []; const today = day(Date.now());
   const perDay = new Map<string, number>(); A.forEach((a) => perDay.set(day(a.created_at), (perDay.get(day(a.created_at)) || 0) + 1));
   const todayN = perDay.get(today) || 0; const todayMs = A.filter((a) => day(a.created_at) === today).reduce((s, a) => s + (a.time_ms || 0), 0);
@@ -43,6 +44,7 @@ export default async function Dashboard() {
             {Array.from({ length: pad }).map((_, i) => <i key={'p' + i} style={{ background: 'transparent' }} />)}
             {cells.map((l, i) => <i key={i} data-l={l} style={{ ['--d' as any]: i }} />)}
           </div>
+          <Thoughts />
           <div style={{ marginTop: 18, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Link href="/practice" className="btn solid"><Icon n="target" size={18} /><span>Start practice</span></Link>
             <Link href="/ask" className="btn"><Icon n="ask" size={18} /><span>Ask a doubt</span></Link>
@@ -66,16 +68,13 @@ export default async function Dashboard() {
           <h2><span>What to do next</span></h2>
           <ul className="list">
             <li><span>Due for review</span><Link className="linkbtn mono" href="/practice?preset=due">{dueN} due</Link></li>
-            {weak.length ? weak.map((t, i) => <li key={t.id} style={{ ['--i' as any]: i }}><span>{nm.get(t.id) || t.id}</span><Link className="linkbtn mono" href="/practice?preset=weak">{Math.round((100 * t.c) / t.g)}% of {t.g}</Link></li>) : <li><span className="label">Weak topics appear after about 3 graded answers in a topic.</span></li>}
+            {weak.length ? weak.map((t, i) => <li key={t.id} style={{ ['--i' as any]: i }}><span>{nm.get(t.id) || t.id}</span><Link className="linkbtn mono" href={`/weak?t=${t.id}`}>{t.g - t.c} wrong, {Math.round((100 * t.c) / t.g)}% of {t.g}</Link></li>) : <li><span className="label">Topics where you answer something wrong appear here.</span></li>}
+            {weakAll.length > 5 && <li><span className="label">{weakAll.length - 5} more weak topics</span><Link className="linkbtn mono" href="/weak">See all</Link></li>}
+            {weak.length > 0 && weakAll.length <= 5 && <li><span className="label">Chapters, topics and the questions you missed</span><Link className="linkbtn mono" href="/weak">Open weak topics</Link></li>}
           </ul>
           <div className="acts" style={{ marginTop: 14 }}><Link href="/practice?preset=mix" className="btn solid"><Icon n="play" size={18} /><span>Daily mix</span></Link><Link href="/mock" className="btn"><Icon n="timer" size={18} /><span>Mock test</span></Link></div>
         </section>
       </div>
-      <section className="panel" style={{ ['--i' as any]: 8 }}>
-        <h2><span>Question bank, by year</span><span>{total} loaded{(rep.count || 0) > 0 ? ` / ${rep.count} open reports` : ''}</span></h2>
-        {years.length === 0 ? <div className="empty">The question bank is empty.</div> : years.map((y, i) => { const n = byYear.get(y)!; const exp = y >= 2017 ? 150 : 240; return (
-          <div className="row" key={y}><span className="mono">{y}</span><div className="scale" style={{ ['--v' as any]: Math.min(100, (100 * n) / exp), ['--i' as any]: i }}><i /></div><span className="num">{n}</span></div>); })}
-      </section>
     </div>
   );
 }

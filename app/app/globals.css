@@ -362,3 +362,29 @@ input.in:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srg
 .big{transition:transform .3s}.panel:hover .big{transform:translateX(3px)}
 @media(hover:none){.panel:hover,.opt:hover,.chip:hover,.nav:hover{transform:none}.panel{background-image:none}}
 @media(prefers-reduced-motion:reduce){.rip{display:none}.reveal,.qrow,.lp-sec{opacity:1;transform:none;transition:none}.panel:hover{transform:none}}
+
+/* ---------- thought of the day carousel ---------- */
+.thoughts{margin:18px 0 4px;border-top:1px solid var(--line);padding-top:14px}
+.th-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.th-n{color:var(--mute);font-size:13px}
+.th-stage{min-height:84px;display:flex;align-items:center;overflow:hidden}
+.th-line{font:300 clamp(20px,2.6vw,28px)/1.25 var(--f-cond),sans-serif;letter-spacing:.005em;color:var(--ink);max-width:34ch;position:relative;padding-left:16px}
+.th-line::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:2px;background:var(--ink);transform-origin:top;animation:grow .5s cubic-bezier(.3,0,0,1) both}
+.th-line.fwd{animation:thin .55s cubic-bezier(.2,.7,.2,1) both}.th-line.back{animation:thback .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes thin{from{opacity:0;transform:translateX(22px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes thback{from{opacity:0;transform:translateX(-22px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.th-foot{display:flex;align-items:center;gap:8px;margin-top:12px}
+.th-bar{flex:1;height:2px;background:var(--line);overflow:hidden}.th-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:thbar linear forwards}
+.th-bar i.held{animation-play-state:paused}
+@keyframes thbar{to{transform:scaleX(1)}}
+.th-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line2);background:transparent;color:var(--soft);cursor:pointer;transition:transform .12s,border-color .2s,color .2s}
+.th-btn:hover{border-color:var(--ink);color:var(--ink)}.th-btn:active{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){.th-line.fwd,.th-line.back{animation:none}.th-bar i{animation:none;transform:scaleX(1)}}
+
+/* ---------- weak topics page ---------- */
+.wk-topic{border-top:1px solid var(--line)}.wk-topic:first-of-type{border-top:0}
+.wk-head{width:100%;display:grid;grid-template-columns:1fr 90px auto auto 22px;gap:12px;align-items:center;padding:12px 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink)}
+.wk-name{font:500 16px var(--f-body),sans-serif}.wk-stat{color:var(--mute);font-size:13px}
+.wk-bar{height:3px;background:var(--line);display:block}.wk-bar i{display:block;height:100%;background:var(--ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.wk-head:hover .wk-name{text-decoration:underline;text-underline-offset:4px}
+.wk-body{padding:4px 0 14px;animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:640px){.wk-head{grid-template-columns:1fr auto 22px}.wk-bar,.wk-stat{display:none}}

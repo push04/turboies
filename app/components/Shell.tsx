@@ -9,7 +9,7 @@ import { applyPrefs } from '@/lib/prefs';
 import SpotifyProvider from './SpotifyProvider';
 import MiniPlayer from './MiniPlayer';
 import { useEffect } from 'react';
-const NAV = [['/', 'Dashboard', 'grid'], ['/practice', 'Practice', 'target'], ['/mock', 'Mock test', 'timer'], ['/search', 'Search', 'search'], ['/music', 'Music', 'music'], ['/ask', 'Ask', 'ask'], ['/listen', 'Listen', 'wave'], ['/settings', 'Settings', 'sliders']] as const;
+const NAV = [['/', 'Dashboard', 'grid'], ['/practice', 'Practice', 'target'], ['/mock', 'Mock test', 'timer'], ['/weak', 'Weak topics', 'alert'], ['/search', 'Search', 'search'], ['/music', 'Music', 'music'], ['/ask', 'Ask', 'ask'], ['/listen', 'Listen', 'wave'], ['/settings', 'Settings', 'sliders']] as const;
 export default function Shell({ children, email }: { children: React.ReactNode; email: string }) {
   const path = usePathname(); const router = useRouter();
   const title = NAV.find(([h]) => (h === '/' ? path === '/' : path.startsWith(h)))?.[1] || (path.startsWith('/review') ? 'Review' : '');

@@ -42,10 +42,10 @@ export const label = (q: { id: string }) => q.id.replace('ESE-', '').replace(/-P
 /* ---------- personal difficulty signals ---------- */
 export function topicWeakness(b: Bank, me: Me) {
   // weakness 0..1 per topic = 1 - smoothed accuracy; topics with no graded history sit at a neutral 0.5
-  const agg = new Map<string, { n: number; c: number }>();
-  me.a.forEach((m, id) => { const q = b.byId.get(id); if (!q || !q.t || m.lc === null) return; const g = agg.get(q.t) || { n: 0, c: 0 }; g.n += m.n; g.c += m.c; agg.set(q.t, g); });
-  const w = new Map<string, { weak: number; n: number; acc: number }>();
-  agg.forEach((g, t) => w.set(t, { weak: 1 - (g.c + 1) / (g.n + 2), n: g.n, acc: g.c / g.n }));
+  const agg = new Map<string, { n: number; c: number; wq: number }>();
+  me.a.forEach((m, id) => { const q = b.byId.get(id); if (!q || !q.t || m.lc === null) return; const g = agg.get(q.t) || { n: 0, c: 0, wq: 0 }; g.n += m.n; g.c += m.c; if (m.c < m.n) g.wq++; agg.set(q.t, g); });
+  const w = new Map<string, { weak: number; n: number; acc: number; wq: number }>();
+  agg.forEach((g, t) => w.set(t, { weak: 1 - (g.c + 1) / (g.n + 2), n: g.n, acc: g.c / g.n, wq: g.wq }));
   return w;
 }
 const median = (a: number[]) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
@@ -76,7 +76,7 @@ export function match(b: Bank, me: Me, s: Spec, ignore: 'subjects' | 'topics' | 
       case 'bookmarked': return me.bm.has(q.id);
       case 'due': return me.due.has(q.id);
       case 'slow': return !!m && med > 0 && m.ms > 1.5 * med;
-      case 'weak': { const t = wk.get(q.t); return !!t && t.n >= 3 && t.weak >= 0.4; }
+      case 'weak': { const t = wk.get(q.t); return !!t && t.wq >= 1; } // any topic you have got a question wrong in
     }
     return true;
   });
@@ -114,7 +114,7 @@ export function facets(b: Bank, me: Me, s: Spec) {
 export type Preset = { key: string; title: string; hint: string; count: number; make: () => QI[]; spec?: Partial<Spec> };
 export function presets(b: Bank, me: Me): Preset[] {
   const wk = topicWeakness(b, me); const N = (s: Partial<Spec>) => match(b, me, { ...EMPTY, ...s });
-  const weakTopics = [...wk.entries()].filter(([, v]) => v.n >= 3 && v.weak >= 0.4).sort((a, c) => c[1].weak - a[1].weak).slice(0, 5).map(([t]) => t);
+  const weakTopics = [...wk.entries()].filter(([, v]) => v.wq >= 1).sort((a, c) => c[1].weak - a[1].weak).slice(0, 8).map(([t]) => t);
   const mix = (n = 20): QI[] => {
     // daily mix: ~40% due for review, ~30% from your weak topics, ~30% never seen; interleaved by topic, no repeats
     const take = (qs: QI[], k: number, seen: Set<string>) => shuffle(qs.filter((q) => !seen.has(q.id))).slice(0, k).map((q) => (seen.add(q.id), q));

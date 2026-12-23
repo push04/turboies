@@ -17,7 +17,7 @@ function Page() {
       try {
         const [b, m] = await Promise.all([loadBank(sb), loadMe(sb)]); setBank(b); setMe(m);
         const p = params.get('preset'); const pr = p ? presets(b, m).find((x) => x.key === p) : null;
-        if (pr?.spec) setSpec({ ...EMPTY, ...pr.spec }); else { try { const s = JSON.parse(localStorage.getItem('turbo.spec') || 'null'); if (s) setSpec({ ...EMPTY, ...s }); } catch {} }
+        const tp = params.get('topic'); if (tp) setSpec({ ...EMPTY, topics: [tp] }); else if (pr?.spec) setSpec({ ...EMPTY, ...pr.spec }); else { try { const s = JSON.parse(localStorage.getItem('turbo.spec') || 'null'); if (s) setSpec({ ...EMPTY, ...s }); } catch {} }
         const r = readSess(); if (r && r.mode === 'practice') setResume({ n: r.ids.length, a: Object.values(r.ans).filter((x) => x.pick).length, title: r.title });
       } catch (e: any) { setErr(e.message || 'Could not load the question bank.'); }
     })();
