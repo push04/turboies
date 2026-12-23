@@ -54,8 +54,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .scale i{position:absolute;left:0;top:0;bottom:1px;background:var(--ink);transform-origin:left;transform:scaleX(0);animation:fill .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*70ms + .2s);width:calc(var(--v)*1%)}
 .row{display:grid;grid-template-columns:70px 1fr 56px;gap:12px;align-items:center;margin:9px 0;font-size:13px}
 .row .num{text-align:right;color:var(--soft)}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
-.heat i{width:100%;aspect-ratio:1;background:var(--line);opacity:0;animation:pop .4s ease forwards;animation-delay:calc(var(--d)*4ms)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,15px);gap:3px}
+.heat i{width:100%;height:15px;background:var(--line);opacity:0;animation:heatin .4s ease forwards;animation-delay:calc(var(--d)*4ms);transition:transform .15s}
+.heat i:hover{transform:scale(1.5);position:relative;z-index:1}
+@keyframes heatin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .heat i[data-l="1"]{background:var(--line2)}.heat i[data-l="2"]{background:var(--soft)}.heat i[data-l="3"]{background:var(--ink)}
 .list{list-style:none;padding:0}
 .list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;animation:rise .4s both;animation-delay:calc(var(--i,0)*40ms)}
@@ -364,9 +366,9 @@ input.in:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srg
 @media(prefers-reduced-motion:reduce){.rip{display:none}.reveal,.qrow,.lp-sec{opacity:1;transform:none;transition:none}.panel:hover{transform:none}}
 
 /* ---------- thought of the day carousel ---------- */
-.thoughts{margin:18px 0 4px;border-top:1px solid var(--line);padding-top:14px}
+.thoughts{margin:16px 0 2px;border-top:1px solid var(--line);padding-top:12px}
 .th-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.th-n{color:var(--mute);font-size:13px}
-.th-stage{min-height:84px;display:flex;align-items:center;overflow:hidden}
+.th-stage{min-height:72px;display:flex;align-items:center;overflow:hidden}
 .th-line{font:300 clamp(20px,2.6vw,28px)/1.25 var(--f-cond),sans-serif;letter-spacing:.005em;color:var(--ink);max-width:34ch;position:relative;padding-left:16px}
 .th-line::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:2px;background:var(--ink);transform-origin:top;animation:grow .5s cubic-bezier(.3,0,0,1) both}
 .th-line.fwd{animation:thin .55s cubic-bezier(.2,.7,.2,1) both}.th-line.back{animation:thback .55s cubic-bezier(.2,.7,.2,1) both}
