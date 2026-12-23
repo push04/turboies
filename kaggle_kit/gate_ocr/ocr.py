@@ -11,7 +11,7 @@ def run(shard):
         _o(self, path, sess_options=sess_options, providers=[("CUDAExecutionProvider", {"cudnn_conv_algo_search": "DEFAULT"}), "CPUExecutionProvider"], **kw)
     ort.InferenceSession.__init__ = _p
     from rapidocr import RapidOCR, LangRec, ModelType, OCRVersion
-    ocr = RapidOCR(params={"Det.ocr_version": OCRVersion.PPOCRV5, "Det.model_type": ModelType.SERVER, "Rec.lang_type": LangRec.LATIN, "Rec.ocr_version": OCRVersion.PPOCRV5, "Rec.model_type": ModelType.SERVER})
+    ocr = RapidOCR(params={"Det.ocr_version": OCRVersion.PPOCRV5, "Det.model_type": ModelType.SERVER, "Rec.lang_type": LangRec.LATIN, "Rec.ocr_version": OCRVersion.PPOCRV5, "Rec.model_type": ModelType.MOBILE})
     OUT.mkdir(parents=True, exist_ok=True)
     files = sorted(Path('/kaggle/input').rglob('ME*.pdf'))[shard::NS]
     for f in files:
