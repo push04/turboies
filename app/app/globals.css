@@ -390,3 +390,16 @@ input.in:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srg
 .wk-head:hover .wk-name{text-decoration:underline;text-underline-offset:4px}
 .wk-body{padding:4px 0 14px;animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
 @media(max-width:640px){.wk-head{grid-template-columns:1fr auto 22px}.wk-bar,.wk-stat{display:none}}
+
+/* ---------- right / wrong: muted green and red, tuned to sit with the greys ---------- */
+[data-theme=light]{--ok:#2e6b47;--ok-bg:#e4efe8;--bad:#9a3a3a;--bad-bg:#f3e4e4}
+[data-theme=dark]{--ok:#7dbb93;--ok-bg:#122019;--bad:#d98585;--bad-bg:#261515}
+.opt.right,.opt.right[aria-pressed=true]{background:var(--ok-bg);color:var(--ink);border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.opt.right b,.opt.right[aria-pressed=true] b{color:var(--ok);border-color:var(--ok)}
+.opt.wrong,.opt.wrong[aria-pressed=true]{background:var(--bad-bg);color:var(--ink);border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+.opt.wrong b,.opt.wrong[aria-pressed=true] b{color:var(--bad);border-color:var(--bad)}
+.verdict{padding:8px 12px;border:1px solid var(--line);margin-top:12px;animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.verdict.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}.verdict.bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad)}
+.sw.r{background:var(--ok)}.sw.w{background:var(--bad);border:0}
+.tbars i[data-s=r]{background:var(--ok)}.tbars i[data-s=w]{background:var(--bad)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}.chip.bad{color:var(--bad);border-color:var(--bad)}

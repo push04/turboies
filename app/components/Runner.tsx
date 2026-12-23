@@ -125,7 +125,7 @@ export default function Runner() {
             <div style={{ marginTop: 18 }}>
               {letters.map((l, i) => (<button key={l} className={'opt' + (revealed && q.answer ? (l === q.answer ? ' right' : a.pick === l ? ' wrong' : '') : '')} aria-pressed={a.pick === l} onClick={() => choose(l)} style={{ ['--i' as any]: i }}><b>{l}</b><span>{showImg ? '' : q.options?.[l] || ''}{showImg && <span className="label">Option {l}</span>}</span><kbd>{l}</kbd></button>))}
             </div>
-            {revealed && <div className="sub" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icon n={q.answer ? (q.answer === a.pick ? 'check' : 'x') : 'alert'} size={18} />{q.answer ? (q.answer === a.pick ? 'Correct.' : `Not correct. Answer: ${q.answer}.`) : 'Saved. No answer key is loaded for this question yet.'}</div>}
+            {revealed && <div className={'sub verdict ' + (q.answer ? (q.answer === a.pick ? 'ok' : 'bad') : '')} style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icon n={q.answer ? (q.answer === a.pick ? 'check' : 'x') : 'alert'} size={18} />{q.answer ? (q.answer === a.pick ? 'Correct.' : `Not correct. Answer: ${q.answer}.`) : 'Saved. No answer key is loaded for this question yet.'}</div>}
             <div className="acts">
               <button className="btn" onClick={() => go(-1)} disabled={S.idx === 0}><Icon n="left" size={18} /><span>Previous</span></button>
               <button className="btn solid" onClick={() => go(1)} disabled={S.idx === S.ids.length - 1}><Icon n={revealed || mock ? 'arrow' : 'skip'} size={18} /><span>{revealed || (mock && a.pick) ? 'Next' : mock ? 'Skip' : 'Skip'}</span></button>
