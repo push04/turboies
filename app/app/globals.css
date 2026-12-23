@@ -337,3 +337,28 @@ mark{background:var(--ink);color:var(--bg);padding:0 2px}.simlist{margin-top:12p
 .mp-grip i{width:14px;height:2px;background:var(--ink)}
 .mp.min{width:auto;padding:6px 8px}.mp.min .mp-grip{margin-bottom:2px}.mp.min .mp-row{gap:6px}
 @media(max-width:760px){.mp.min{right:8px;left:auto}}
+
+/* ---------- touch and motion polish (greys only) ---------- */
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);pointer-events:none;animation:ripple .65s cubic-bezier(.2,.6,.2,1) forwards;z-index:0}
+.has-rip{overflow:hidden}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.panel,.opt,.lp-card{--mx:50%;--my:50%}
+.panel::selection{background:var(--ink);color:var(--bg)}
+.panel>.spot,.panel{background-image:radial-gradient(220px circle at var(--mx) var(--my),color-mix(in srgb,var(--ink) 6%,transparent),transparent 70%);background-repeat:no-repeat}
+.panel:hover{transform:translateY(-2px)}
+.btn,.opt,.seg button,.nav{-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.seg button{transition:transform .12s,background .2s,color .2s,border-color .2s}.seg button:active{transform:scale(.94)}
+.seg button[aria-pressed=true]{animation:pop .3s both}
+.opt:active{transform:translateX(2px) scale(.985)}
+.opt[aria-pressed=true]{animation:pop .3s both}
+.opt b{transition:background .2s,color .2s,transform .25s}.opt:hover b{transform:scale(1.12)}
+.chip{transition:transform .15s,border-color .2s,color .2s}.chip:hover{transform:translateY(-1px);border-color:var(--ink);color:var(--ink)}
+.reveal,.qrow,.lp-sec{opacity:0;transform:translateY(14px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.reveal.seen-in,.qrow.seen-in,.lp-sec.seen-in{opacity:1;transform:none}
+a:not(.btn):not(.nav):not(.chip){background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s cubic-bezier(.3,0,0,1)}
+a:not(.btn):not(.nav):not(.chip):hover{background-size:100% 1px}
+input[type=checkbox]{transition:transform .15s}input[type=checkbox]:active{transform:scale(.85)}
+input.in:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 12%,transparent);transition:box-shadow .25s}
+.big{transition:transform .3s}.panel:hover .big{transform:translateX(3px)}
+@media(hover:none){.panel:hover,.opt:hover,.chip:hover,.nav:hover{transform:none}.panel{background-image:none}}
+@media(prefers-reduced-motion:reduce){.rip{display:none}.reveal,.qrow,.lp-sec{opacity:1;transform:none;transition:none}.panel:hover{transform:none}}

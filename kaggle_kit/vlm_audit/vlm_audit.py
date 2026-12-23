@@ -7,7 +7,7 @@ DATA = next(Path('/kaggle/input').glob('*/questions.jsonl')).parent if list(Path
 if DATA is None:  # dataset mounted one level deeper
     DATA = next(Path('/kaggle/input').rglob('questions.jsonl')).parent
 OUT = Path('/kaggle/working'); NSHARD = 2
-LIMIT = 96   # per shard; 0 = all (test run first, GPU hours are limited)
+LIMIT = 0   # 0 = all questions
 MODEL = 'Qwen/Qwen2.5-VL-7B-Instruct-AWQ'
 PROMPT = ("This image is a crop from a printed UPSC Engineering Services (Mechanical) exam paper. It should show question number {n}. "
           "Read it exactly as printed. Reply with ONE JSON object and nothing else, with these keys: "

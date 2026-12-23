@@ -1,0 +1,19 @@
+{
+  "id": "levitatelabs/ese-recut-pack",
+  "title": "ese-recut-pack",
+  "code_file": "pack.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "levitatelabs/ese-source"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "levitatelabs/ese-recut"
+  ],
+  "model_sources": []
+}

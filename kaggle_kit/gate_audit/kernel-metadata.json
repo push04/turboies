@@ -1,0 +1,17 @@
+{
+  "id": "levitatelabs/gate-vlm-audit",
+  "title": "gate-vlm-audit",
+  "code_file": "vlm_audit.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "levitatelabs/gate-crops"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

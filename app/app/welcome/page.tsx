@@ -38,23 +38,23 @@ export default function Welcome() {
 
         <div className="lp-ticker" aria-hidden="true"><div>{[0, 1].map((k) => <ul key={k}>{YEARS.map((y) => <li key={y}>{y}</li>)}</ul>)}</div></div>
 
-        <section className="lp-facts" aria-label="Contents">
+        <section className="lp-facts reveal" aria-label="Contents">
           {FACTS.map(([n, t]) => <div key={t}><span className="lp-num">{n}</span><span>{t}</span></div>)}
         </section>
 
-        <section className="lp-rows">
+        <section className="lp-rows reveal">
           <h2 className="label">What you get</h2>
           {ROWS.map(([ic, h, p]) => (
             <article key={h} className="lp-row"><Icon n={ic} size={22} /><h3>{h}</h3><p>{p}</p></article>
           ))}
         </section>
 
-        <section className="lp-honest">
+        <section className="lp-honest reveal">
           <h2 className="label">Where it stands</h2>
           <p>The questions were read from scanned papers, so a few have untidy text. That is why each one is shown as an image of the original page, and why every question has a report button for anything that looks wrong. Official answer keys are being added year by year. Until a key is loaded, a question is saved to your history but not marked right or wrong.</p>
         </section>
 
-        <section className="lp-end">
+        <section className="lp-end reveal">
           <h2>Start with one paper.</h2>
           <Link href="/login?mode=up" className="btn solid"><span>Create an account</span><Icon n="arrow" size={18} /></Link>
         </section>

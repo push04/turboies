@@ -1,0 +1,19 @@
+{
+  "id": "levitatelabs/ese-find2-pack",
+  "title": "ese-find2-pack",
+  "code_file": "pack.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "levitatelabs/ese-missing2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "levitatelabs/ese-find2"
+  ],
+  "model_sources": []
+}

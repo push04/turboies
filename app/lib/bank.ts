@@ -21,7 +21,8 @@ export async function loadBank(sb: SupabaseClient): Promise<Bank> {
   if (bankCache) return bankCache;
   const [idx, nodes] = await Promise.all([sb.rpc('bank_index'), sb.from('syllabus_nodes').select('id,level,parent_id,name,paper,sort').order('sort')]);
   if (idx.error) throw new Error(idx.error.message);
-  const list: QI[] = (idx.data as any[]).map((r) => ({ id: r[0], y: r[1], p: r[2], n: r[3], s: r[4], t: r[5], ty: r[6], img: r[7], un: r[8], key: r[9], cf: r[10] }));
+  const all: QI[] = (idx.data as any[]).map((r) => ({ id: r[0], y: r[1], p: r[2], n: r[3], s: r[4], t: r[5], ty: r[6], img: r[7], un: r[8], key: r[9], cf: r[10] }));
+  const list = all.filter((q) => q.key); // questions without a verified answer are hidden until their key is loaded
   const nm = new Map<string, Node>(); (nodes.data || []).forEach((x: any) => nm.set(x.id, x));
   const subjects = [...nm.values()].filter((x) => x.level === 'subject').sort((a, b) => a.id.localeCompare(b.id));
   const topicsOf = new Map<string, Node[]>();
