@@ -24,12 +24,11 @@ function Weak() {
   const chapters = useMemo(() => { const g = new Map<string, TopicRow[]>(); rows.forEach((r) => g.set(r.subject, [...(g.get(r.subject) || []), r])); return [...g.entries()].sort((a, b) => b[1].reduce((s, r) => s + r.wrong.length, 0) - a[1].reduce((s, r) => s + r.wrong.length, 0)); }, [rows]);
   const total = rows.reduce((s, r) => s + r.wrong.length, 0);
   const run = (ids: string[], title: string) => { if (!ids.length) return; saveSess(newSess('practice', title, ids)); router.push('/practice/run'); };
-  if (err) return <div className="empty">{err}</div>;
-  if (!bank || !me) return <div className="sk" style={{ height: 240 }} aria-busy="true" />;
+  if (err) return <div className="page" style={{ maxWidth: 880 }}><div className="empty">{err}</div></div>;
+  if (!bank || !me) return <div className="page" style={{ maxWidth: 880 }}><div className="sk" style={{ height: 240 }} aria-busy="true" /></div>;
   return (
-    <div>
-      <h1 className="pagetitle">Weak topics</h1>
-      <div className="sub" style={{ marginBottom: 16 }}>{rows.length ? `${total} questions you have got wrong, across ${rows.length} topics in ${chapters.length} chapters. Every wrong answer lands here, and a question leaves this list when you answer it right.` : 'Nothing here yet. Any question you answer wrongly is added to its topic.'}</div>
+    <div className="page" style={{ maxWidth: 880 }}>
+      <div className="sub" style={{ marginBottom: 16 }}>{rows.length ? `${total} ${total === 1 ? 'question' : 'questions'} you have got wrong, across ${rows.length} ${rows.length === 1 ? 'topic' : 'topics'} in ${chapters.length} ${chapters.length === 1 ? 'chapter' : 'chapters'}. Every wrong answer lands here, and a question leaves this list when you answer it right.` : 'Nothing here yet. Any question you answer wrongly is added to its topic.'}</div>
       {rows.length > 0 && <div className="acts" style={{ marginBottom: 18 }}>
         <button className="btn solid" onClick={() => run(rows.flatMap((r) => r.wrong.map((q) => q.id)).sort(() => Math.random() - 0.5).slice(0, 30), 'Weak topics')}><Icon n="play" size={18} /><span>Practise my wrong questions</span></button>
       </div>}
@@ -54,4 +53,4 @@ function Weak() {
     </div>
   );
 }
-export default function Page() { return <Suspense fallback={<div className="sk" style={{ height: 240 }} />}><Weak /></Suspense>; }
+export default function Page() { return <Suspense fallback={<div className="page"><div className="sk" style={{ height: 240 }} /></div>}><Weak /></Suspense>; }

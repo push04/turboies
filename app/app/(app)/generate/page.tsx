@@ -19,8 +19,7 @@ export default function Generate() {
     catch (e: any) { setErr(e.message || 'Could not generate questions.'); } finally { setBusy(false); }
   };
   return (
-    <div>
-      <h1 className="pagetitle">Generate questions</h1>
+    <div className="page" style={{ maxWidth: 880 }}>
       <div className="sub" style={{ marginBottom: 16 }}>New questions written by AI from the past-paper questions of the topic you choose. They use only what those questions cover. They are practice material, not UPSC questions, so check anything that looks off.</div>
       <section className="panel" style={{ marginBottom: 16 }}>
         <div className="field"><span className="label">Subject</span>
