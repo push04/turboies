@@ -1,0 +1,15 @@
+{
+  "id": "levitatelabs/ese-vlm-audit",
+  "title": "ese-vlm-audit",
+  "code_file": "vlm_audit.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["levitatelabs/ese-crops"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

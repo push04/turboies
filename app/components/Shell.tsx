@@ -5,13 +5,19 @@ import Icon from './Icon';
 import ThemeToggle from './ThemeToggle';
 import FocusGuard from './FocusGuard';
 import { supabaseBrowser } from '@/lib/supabase/client';
-const NAV = [['/', 'Dashboard', 'grid'], ['/practice', 'Practice', 'target'], ['/ask', 'Ask', 'ask'], ['/listen', 'Listen', 'wave'], ['/settings', 'Settings', 'sliders']] as const;
+import { applyPrefs } from '@/lib/prefs';
+import SpotifyProvider from './SpotifyProvider';
+import MiniPlayer from './MiniPlayer';
+import { useEffect } from 'react';
+const NAV = [['/', 'Dashboard', 'grid'], ['/practice', 'Practice', 'target'], ['/mock', 'Mock test', 'timer'], ['/search', 'Search', 'search'], ['/music', 'Music', 'music'], ['/ask', 'Ask', 'ask'], ['/listen', 'Listen', 'wave'], ['/settings', 'Settings', 'sliders']] as const;
 export default function Shell({ children, email }: { children: React.ReactNode; email: string }) {
   const path = usePathname(); const router = useRouter();
-  const title = NAV.find(([h]) => (h === '/' ? path === '/' : path.startsWith(h)))?.[1] || '';
+  const title = NAV.find(([h]) => (h === '/' ? path === '/' : path.startsWith(h)))?.[1] || (path.startsWith('/review') ? 'Review' : '');
+  useEffect(() => { applyPrefs(); }, []);
   const out = async () => { await supabaseBrowser().auth.signOut(); router.replace('/login'); router.refresh(); };
   return (
     <FocusGuard>
+      <SpotifyProvider>
       <div className="shell">
         <nav className="rail" aria-label="Main">
           <div className="brand"><Icon n="logo" size={30} /></div>
@@ -30,6 +36,8 @@ export default function Shell({ children, email }: { children: React.ReactNode; 
           {children}
         </div>
       </div>
+      <MiniPlayer />
+      </SpotifyProvider>
     </FocusGuard>
   );
 }

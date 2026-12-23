@@ -1,78 +1,81 @@
 'use client';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import { supabaseBrowser } from '@/lib/supabase/client';
-type Q = { id: string; year: number; paper: number; number: number; stem: string; options: Record<string, string>; crop_path: string | null; answer: string | null; unclear: boolean };
-const KINDS: [string, string][] = [['figure_mismatch', 'Figure does not match the question'], ['diagram_missing', 'Diagram or figure missing'], ['diagram_unclear', 'Diagram unclear'], ['crop_cut_off', 'Image cut off'], ['stem_wrong', 'Question text wrong'], ['option_wrong', 'Option text wrong'], ['options_missing', 'Options missing'], ['answer_wrong', 'Answer wrong'], ['duplicate', 'Duplicate question'], ['wrong_topic', 'Wrong topic'], ['other', 'Other']];
-export default function Practice() {
-  const sb = useRef(supabaseBrowser()).current;
-  const [q, setQ] = useState<Q | null>(null); const [pick, setPick] = useState<string | null>(null); const [busy, setBusy] = useState(true);
-  const [year, setYear] = useState(''); const [paper, setPaper] = useState(''); const [ms, setMs] = useState(0); const [imgOk, setImgOk] = useState(true);
-  const [err, setErr] = useState(''); const [kind, setKind] = useState('figure_mismatch'); const [note, setNote] = useState(''); const [sent, setSent] = useState(false);
-  const dlg = useRef<HTMLDialogElement>(null); const msRef = useRef(0); const done = useRef(false);
-  const load = useCallback(async () => {
-    setBusy(true); setErr(''); setPick(null); setImgOk(true); done.current = false; msRef.current = 0; setMs(0);
-    let c = sb.from('questions').select('id', { count: 'exact', head: true }); if (year) c = c.eq('year', +year); if (paper) c = c.eq('paper', +paper);
-    const { count } = await c; if (!count) { setQ(null); setBusy(false); return; }
-    let r = sb.from('questions').select('id,year,paper,number,stem,options,crop_path,answer,unclear'); if (year) r = r.eq('year', +year); if (paper) r = r.eq('paper', +paper);
-    const off = Math.floor(Math.random() * count); const { data, error } = await r.order('id').range(off, off); if (error) setErr(error.message);
-    setQ((data?.[0] as Q) || null); setBusy(false);
-  }, [sb, year, paper]);
-  useEffect(() => { load(); }, [load]);
-  useEffect(() => { // keyboard: A-D or 1-4 to answer, N or Enter for next, S to skip
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement; if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(t?.tagName)) return;
-      const k = e.key.toUpperCase(); const idx = '1234'.indexOf(k); const L = idx >= 0 ? 'ABCD'[idx] : k;
-      if ('ABCD'.includes(L) && L.length === 1 && !pick) { e.preventDefault(); choose(L); }
-      else if (k === 'N' || k === 'S' || (k === 'ENTER' && pick)) { e.preventDefault(); load(); }
-    };
-    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
-  });
-  useEffect(() => { // counts only while the window is in view and focused
-    const id = setInterval(() => { if (!done.current && !document.hidden && document.hasFocus()) { msRef.current += 250; setMs(msRef.current); } }, 250); return () => clearInterval(id);
-  }, []);
-  const choose = async (o: string) => {
-    if (!q || pick) return; setPick(o); done.current = true;
-    const { error } = await sb.from('attempts').insert({ question_id: q.id, chosen: o, correct: q.answer ? q.answer === o : null, time_ms: msRef.current }); if (error) setErr(error.message);
-  };
-  const report = async () => {
-    if (!q) return; const { error } = await sb.from('question_reports').insert({ question_id: q.id, kind, note: note.trim() || null });
-    if (error) return setErr(error.message); setSent(true); setNote(''); setTimeout(() => { dlg.current?.close(); setSent(false); }, 900);
-  };
-  const letters = q ? (Object.keys(q.options || {}).length ? Object.keys(q.options).sort() : ['A', 'B', 'C', 'D']) : [];
-  const showImg = !!q?.crop_path && imgOk;
-  const t = `${String(Math.floor(ms / 60000)).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+import { Bank, Me, Spec, EMPTY, TYPE_NAMES, loadBank, loadMe, match, build, facets, presets, newSess, saveSess, readSess, SESS_KEY, subjectName, topicName } from '@/lib/bank';
+const STATUS: [Spec['status'], string][] = [['', 'Any'], ['new', 'Never attempted'], ['seen', 'Attempted'], ['wrong', 'Wrong before'], ['right', 'Right before'], ['bookmarked', 'Bookmarked'], ['due', 'Due for review'], ['slow', 'Slow for me'], ['weak', 'In weak topics']];
+const ORDER: [Spec['order'], string][] = [['random', 'Random'], ['interleave', 'Mixed topics, weakest first'], ['syllabus', 'Grouped by topic (syllabus order)'], ['weakfirst', 'Weakest topics first'], ['hardfirst', 'Hardest for me first'], ['stale', 'Longest ago first'], ['newest', 'Newest year first'], ['oldest', 'Oldest year first']];
+const COUNTS = [10, 20, 40, 0];
+function Page() {
+  const router = useRouter(); const params = useSearchParams(); const sb = useRef(supabaseBrowser()).current;
+  const [bank, setBank] = useState<Bank | null>(null); const [me, setMe] = useState<Me | null>(null); const [err, setErr] = useState('');
+  const [spec, setSpec] = useState<Spec>(EMPTY); const [open, setOpen] = useState<Record<string, boolean>>({}); const [resume, setResume] = useState<{ n: number; a: number; title: string } | null>(null);
+  useEffect(() => {
+    (async () => {
+      try {
+        const [b, m] = await Promise.all([loadBank(sb), loadMe(sb)]); setBank(b); setMe(m);
+        const p = params.get('preset'); const pr = p ? presets(b, m).find((x) => x.key === p) : null;
+        if (pr?.spec) setSpec({ ...EMPTY, ...pr.spec }); else { try { const s = JSON.parse(localStorage.getItem('turbo.spec') || 'null'); if (s) setSpec({ ...EMPTY, ...s }); } catch {} }
+        const r = readSess(); if (r && r.mode === 'practice') setResume({ n: r.ids.length, a: Object.values(r.ans).filter((x) => x.pick).length, title: r.title });
+      } catch (e: any) { setErr(e.message || 'Could not load the question bank.'); }
+    })();
+  }, [sb, params]);
+  const set = (p: Partial<Spec>) => { const n = { ...spec, ...p }; setSpec(n); localStorage.setItem('turbo.spec', JSON.stringify(n)); };
+  const toggle = (k: 'subjects' | 'topics' | 'types', v: string) => set({ [k]: spec[k].includes(v) ? spec[k].filter((x) => x !== v) : [...spec[k], v] } as any);
+  const all = useMemo(() => (bank && me ? match(bank, me, spec) : []), [bank, me, spec]);
+  const F = useMemo(() => (bank && me ? facets(bank, me, spec) : null), [bank, me, spec]);
+  const P = useMemo(() => (bank && me ? presets(bank, me) : []), [bank, me]);
+  const start = (ids: string[], title: string) => { if (!ids.length) return; saveSess(newSess('practice', title, ids)); router.push('/practice/run'); };
+  const go = () => { if (!bank || !me) return; const qs = build(bank, me, spec); const parts = [spec.subjects.map((s) => subjectName(bank, s)).slice(0, 2).join(', ') || 'All subjects', spec.status ? STATUS.find((x) => x[0] === spec.status)![1] : '']; start(qs.map((q) => q.id), parts.filter(Boolean).join(' / ')); };
+  const taken = spec.count > 0 ? Math.min(spec.count, all.length) : all.length;
+  const compo = useMemo(() => { if (!bank || !me) return []; const m = new Map<string, number>(); build(bank, me, spec).forEach((q) => m.set(q.s || '-', (m.get(q.s || '-') || 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5); }, [bank, me, spec]);
+  if (err) return <div className="page"><div className="err" role="alert">{err}</div></div>;
+  if (!bank || !me || !F) return <div className="page" style={{ maxWidth: 980 }}><div className="grid g4">{[0, 1, 2, 3].map((i) => <section className="panel" key={i}><div className="sk" style={{ width: '60%', marginBottom: 14 }} /><div className="sk" style={{ height: 40 }} /></section>)}</div></div>;
+  const papers = [['Paper I', bank.subjects.filter((s) => s.paper === 'P1' || s.id.startsWith('P1'))], ['Paper II', bank.subjects.filter((s) => s.paper === 'P2' || s.id.startsWith('P2'))]] as const;
+  const yrs = Array.from({ length: 27 }, (_, i) => 2000 + i);
   return (
-    <div className="page" style={{ maxWidth: 880 }}>
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16, alignItems: 'center' }}>
-        <select className="sel" style={{ width: 130 }} value={year} onChange={(e) => setYear(e.target.value)} aria-label="Year"><option value="">All years</option>{Array.from({ length: 27 }, (_, i) => 2026 - i).map((y) => <option key={y}>{y}</option>)}</select>
-        <select className="sel" style={{ width: 130 }} value={paper} onChange={(e) => setPaper(e.target.value)} aria-label="Paper"><option value="">Both papers</option><option value="1">Paper I</option><option value="2">Paper II</option></select>
-        <span style={{ flex: 1 }} /><span className="mono" style={{ fontSize: 22, letterSpacing: '.04em' }} aria-label="Time on question"><Icon n="clock" size={16} style={{ marginRight: 8, verticalAlign: -2 }} />{t}</span>
+    <div className="page setup">
+      {resume && <section className="panel resume"><h2><span>Unfinished session</span></h2><p>{resume.title || 'Practice'}: {resume.a} of {resume.n} answered.</p><div className="acts"><Link className="btn solid" href="/practice/run"><Icon n="play" size={18} /><span>Resume</span></Link><button className="btn ghost" onClick={() => { localStorage.removeItem(SESS_KEY); setResume(null); }}><Icon n="x" size={18} /><span>Discard</span></button></div></section>}
+      <section className="panel" style={{ ['--i' as any]: 0 }}>
+        <h2><span>Start from a smart set</span><span>{me.a.size} attempted so far</span></h2>
+        <div className="presets">{P.map((p, i) => (
+          <button key={p.key} className="preset" disabled={!p.count} style={{ ['--i' as any]: i }} onClick={() => start(p.make().slice(0, p.key === 'mix' ? 20 : 30).map((q) => q.id), p.title)}>
+            <b>{p.title}</b><span className="n">{p.count}</span><span className="label">{p.hint}</span>
+          </button>))}</div>
+      </section>
+      <section className="panel" style={{ ['--i' as any]: 1, marginTop: 16 }}>
+        <h2><span>Build your own</span><button className="linkbtn" onClick={() => { setSpec(EMPTY); localStorage.removeItem('turbo.spec'); }}>Reset filters</button></h2>
+        <div className="frow">
+          <div className="field"><span className="label">Years</span><div className="pair"><select className="sel" value={spec.y0} onChange={(e) => set({ y0: Math.min(+e.target.value, spec.y1) })} aria-label="From year">{yrs.map((y) => <option key={y}>{y}</option>)}</select><span>to</span><select className="sel" value={spec.y1} onChange={(e) => set({ y1: Math.max(+e.target.value, spec.y0) })} aria-label="To year">{yrs.map((y) => <option key={y}>{y}</option>)}</select></div></div>
+          <label className="field"><span className="label">Paper</span><select className="sel" value={spec.paper} onChange={(e) => set({ paper: e.target.value as any })}><option value="">Both papers</option><option value="1">Paper I</option><option value="2">Paper II</option></select></label>
+          <label className="field"><span className="label">Order</span><select className="sel" value={spec.order} onChange={(e) => set({ order: e.target.value as any })}>{ORDER.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+        </div>
+        <div className="field"><span className="label">My history</span><div className="chips" role="group" aria-label="History">{STATUS.map(([k, v]) => <button key={k} className="tgl" aria-pressed={spec.status === k} onClick={() => set({ status: k })}>{v}</button>)}</div></div>
+        <div className="field"><span className="label">Kind of question</span><div className="chips" role="group" aria-label="Kind">
+          {Object.entries(TYPE_NAMES).filter(([k]) => bank.list.some((q) => q.ty === k)).map(([k, v]) => <button key={k} className="tgl" aria-pressed={spec.types.includes(k)} onClick={() => toggle('types', k)}>{v}</button>)}
+          <button className="tgl" aria-pressed={spec.hideUnclear} onClick={() => set({ hideUnclear: !spec.hideUnclear })}>Hide unclear text</button>
+          <button className="tgl" aria-pressed={spec.keyed} onClick={() => set({ keyed: !spec.keyed })}>Only with answer key</button></div></div>
+        <div className="field"><span className="label">Subjects and topics <span className="mute">(tap a subject to choose it, the arrow opens its topics)</span></span>
+          {papers.map(([pn, subs]) => <div key={pn} className="paperblock"><div className="label ph">{pn}</div>
+            {subs.map((s) => { const n = F.bySubject.get(s.id) || 0; const topics = bank.topicsOf.get(s.id) || []; const isOpen = open[s.id]; const sel = spec.subjects.includes(s.id);
+              return (<div key={s.id} className={'subj' + (sel ? ' on' : '')}>
+                <div className="subjrow"><button className="tgl wide" aria-pressed={sel} onClick={() => toggle('subjects', s.id)}><span>{s.name}</span><span className="n">{n}</span></button>
+                  <button className="icon-btn" aria-label={`${isOpen ? 'Hide' : 'Show'} topics of ${s.name}`} aria-expanded={!!isOpen} onClick={() => setOpen({ ...open, [s.id]: !isOpen })}><Icon n="right" size={18} style={{ transform: isOpen ? 'rotate(90deg)' : 'none', transition: 'transform .2s' }} /></button></div>
+                {isOpen && <div className="chips topics">{topics.map((t) => <button key={t.id} className="tgl sm" aria-pressed={spec.topics.includes(t.id)} onClick={() => toggle('topics', t.id)} disabled={!F.byTopic.get(t.id) && !spec.topics.includes(t.id)}>{t.name}<span className="n">{F.byTopic.get(t.id) || 0}</span></button>)}</div>}
+              </div>); })}</div>)}
+          {(F.bySubject.get('-') || 0) > 0 && <div className="paperblock"><div className="subj"><div className="subjrow"><button className="tgl wide" aria-pressed={spec.subjects.includes('-')} onClick={() => toggle('subjects', '-')}><span>Unclassified</span><span className="n">{F.bySubject.get('-')}</span></button></div></div></div>}
+        </div>
+      </section>
+      <div className="stickybar" role="region" aria-label="Start">
+        <div className="sbinfo"><b>{all.length}</b> match<span className="mute"> / session of <b>{taken}</b></span>
+          <div className="compo">{compo.map(([k, n]) => <span key={k} className="chip">{k === '-' ? 'Unclassified' : subjectName(bank, k)} {n}</span>)}</div></div>
+        <div className="sbact"><div className="seg" role="group" aria-label="Number of questions">{COUNTS.map((c) => <button key={c} aria-pressed={spec.count === c} onClick={() => set({ count: c })}>{c || 'All'}</button>)}</div>
+          <button className="btn solid" disabled={!all.length} onClick={go}><Icon n="play" size={18} /><span>Start</span></button>
+          <Link className="btn ghost" href="/mock"><Icon n="timer" size={18} /><span>Mock test</span></Link></div>
       </div>
-      {err && <div className="err" role="alert">{err}</div>}
-      {busy ? <div className="panel"><div className="sk" style={{ width: '40%', marginBottom: 18 }} /><div className="sk" style={{ height: 120 }} /></div>
-        : !q ? <div className="empty">No questions match this filter.</div> : (
-          <section className="panel" key={q.id}>
-            <h2><span>ESE {q.year} / Paper {q.paper === 1 ? 'I' : 'II'} / Q{q.number}</span>{q.unclear && <span className="chip">text unclear</span>}</h2>
-            {showImg ? <img key={q.id} className="qimg" src={`/api/img?p=${q.crop_path}`} alt={`Question ${q.number}: ${q.stem.slice(0, 120)}`} onError={() => setImgOk(false)} />
-              : <div><div className="err" role="status">The page image for this question is not available. The text below is machine-read and formulas or options may be wrong. Use Report a problem so it can be fixed.</div><p style={{ fontSize: 17, lineHeight: 1.6 }}>{q.stem}</p>{Object.entries(q.options || {}).map(([k, v]) => <p key={k} style={{ margin: '6px 0', color: 'var(--soft)' }}><b>{k}.</b> {v}</p>)}</div>}
-            <div style={{ marginTop: 18 }}>
-              {letters.map((l, i) => (<button key={l} className={'opt' + (pick && q.answer ? (l === q.answer ? ' right' : pick === l ? ' wrong' : '') : '')} aria-pressed={pick === l} onClick={() => choose(l)} style={{ ['--i' as any]: i }}><b>{l}</b><span>{showImg ? '' : q.options?.[l] || ''}{showImg && <span className="label">Option {l}</span>}</span><kbd>{l}</kbd></button>))}
-            </div>
-            {pick && <div className="sub" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icon n={q.answer ? (q.answer === pick ? 'check' : 'x') : 'alert'} size={18} />{q.answer ? (q.answer === pick ? 'Correct.' : `Not correct. Answer: ${q.answer}.`) : 'Saved. No answer key is loaded for this question yet.'}</div>}
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
-              <button className="btn solid" onClick={load}><Icon n={pick ? 'arrow' : 'skip'} size={18} /><span>{pick ? 'Next' : 'Skip'}</span></button>
-              <Link className="btn" href={`/ask?q=${q.id}`}><Icon n="ask" size={18} /><span>Ask AI</span></Link>
-              <button className="btn ghost" onClick={() => dlg.current?.showModal()}><Icon n="flag" size={18} /><span>Report a problem</span></button>
-            </div>
-          </section>)}
-      <dialog ref={dlg}>
-        <div className="label" style={{ marginBottom: 6 }}>Report a problem{q ? ` / ${q.id.replace('ESE-', '')}` : ''}</div>
-        <label className="field"><select className="sel" value={kind} onChange={(e) => setKind(e.target.value)}>{KINDS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-        <label className="field"><textarea className="ta" placeholder="What is wrong? (optional)" value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} /></label>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}><button className="btn ghost" onClick={() => dlg.current?.close()}><span>Cancel</span></button><button className="btn solid" onClick={report}><Icon n={sent ? 'check' : 'flag'} size={18} /><span>{sent ? 'Saved' : 'Send report'}</span></button></div>
-      </dialog>
     </div>
   );
 }
+export default function Practice() { return <Suspense fallback={<div className="page"><div className="panel"><div className="sk" style={{ height: 120 }} /></div></div>}><Page /></Suspense>; }
