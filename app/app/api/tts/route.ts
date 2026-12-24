@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { requireUser } from '@/lib/auth';
+import { requireUser, withinDailyCap } from '@/lib/auth';
 import { featureOn } from '@/lib/admin';
 import { geminiTry } from '@/lib/gemini';
 export const maxDuration = 60;
@@ -11,6 +11,7 @@ const wav = (pcm: Buffer, rate = 24000) => {
 export async function POST(req: Request) {
   const user = await requireUser(12); if (!user) return NextResponse.json({ error: 'unauthorized or rate limited' }, { status: 401 });
   if (!(await featureOn('listen'))) return NextResponse.json({ error: 'This feature is switched off right now.' }, { status: 403 });
+  if (!(await withinDailyCap(user.id, 'ai', 150))) return NextResponse.json({ error: 'You have used today\'s allowance for AI help. It resets tomorrow.' }, { status: 429 });
   const { text, voice } = await req.json() as { text: string; voice?: string };
   if (!text || text.length > 3000) return NextResponse.json({ error: 'text must be 1-3000 characters' }, { status: 400 });
   try {
