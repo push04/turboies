@@ -12,6 +12,10 @@ export async function middleware(req: NextRequest) {
   });
   let data: { user: unknown } = { user: null };
   try { data = (await sb.auth.getUser()).data; } catch { /* network or auth outage: treat as signed out */ }
+  // If Supabase falls back to the Site URL, the one-time code arrives on / or /login instead of /auth/callback. Send it on.
+  const pth = req.nextUrl.pathname;
+  if (req.nextUrl.searchParams.has('code') && pth !== '/auth/callback' && !pth.startsWith('/api')) { const u = req.nextUrl.clone(); u.pathname = '/auth/callback'; return NextResponse.redirect(u); }
+  if (!data.user && req.nextUrl.searchParams.has('error_description') && pth !== '/login' && !pth.startsWith('/api')) { const u = req.nextUrl.clone(); u.pathname = '/auth/callback'; return NextResponse.redirect(u); }
   const path = req.nextUrl.pathname; const isLogin = path.startsWith('/login');
   if (!data.user && path === '/') return NextResponse.rewrite(new URL('/welcome', req.url));
   const open = isLogin || path === '/welcome' || path === '/invite' || path === '/privacy' || path === '/terms' || /^\/google[0-9a-f]+\.html$/.test(path) || path === '/api/signup' || path === '/auth/callback';
