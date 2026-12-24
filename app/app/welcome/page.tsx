@@ -3,7 +3,7 @@ import Icon from '@/components/Icon';
 import ThemeToggle from '@/components/ThemeToggle';
 import Mechanism from '@/components/Mechanism';
 const YEARS = Array.from({ length: 27 }, (_, i) => 2000 + i);
-export const metadata = { title: 'turboIES: ESE Mechanical previous-year questions, 2000 to 2026', description: 'Practise every UPSC Engineering Services objective question in Mechanical Engineering, shown exactly as printed. Track your accuracy and ask for step-by-step explanations.' };
+export const metadata = { title: 'Crankwise: ESE Mechanical previous-year questions, 2000 to 2026', description: 'Practise every UPSC Engineering Services objective question in Mechanical Engineering, shown exactly as printed. Track your accuracy and ask for step-by-step explanations.' };
 
 const FACTS: [string, string][] = [['27', 'years of papers, 2000 to 2026'], ['44', 'question papers'], ['5,300+', 'questions, each shown as printed'], ['4', 'options, A to D']];
 const ROWS: [string, string, string][] = [
@@ -18,7 +18,7 @@ export default function Welcome() {
   return (
     <div className="lp">
       <header className="lp-bar">
-        <span className="lp-brand"><Icon n="logo" size={28} /><b>turboIES</b></span>
+        <span className="lp-brand"><Icon n="logo" size={28} /><b>Crankwise</b></span>
         <nav aria-label="Account"><ThemeToggle /><Link href="/login" className="lp-link">Sign in</Link><Link href="/invite" className="btn solid lp-cta"><span>Join with college email</span></Link></nav>
       </header>
 
@@ -60,7 +60,7 @@ export default function Welcome() {
         </section>
       </main>
 
-      <footer className="lp-foot"><span>turboIES</span><span className="label">Not affiliated with UPSC. Question papers belong to their publisher.</span></footer>
+      <footer className="lp-foot"><span>Crankwise</span><span className="label">Not affiliated with UPSC. Question papers belong to their publisher.</span></footer>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default function SpotifyProvider({ children }: { children: React.ReactNod
   useEffect(() => { // load the SDK once connected, create the in-page player
     if (!connected || player.current) return;
     const boot = () => {
-      const p = new window.Spotify.Player({ name: 'turboies study', getOAuthToken: async (cb: (t: string) => void) => { const t = await token(); if (t) cb(t); }, volume: 0.6 });
+      const p = new window.Spotify.Player({ name: 'Crankwise study', getOAuthToken: async (cb: (t: string) => void) => { const t = await token(); if (t) cb(t); }, volume: 0.6 });
       p.addListener('ready', async ({ device_id }: any) => { device.current = device_id; setReady(true); setErr(''); try { await api('/me/player', { method: 'PUT', body: JSON.stringify({ device_ids: [device_id], play: false }) }); } catch {} });
       p.addListener('not_ready', () => setReady(false));
       p.addListener('player_state_changed', (s: any) => {

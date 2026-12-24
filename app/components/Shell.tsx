@@ -31,7 +31,7 @@ export default function Shell({ children, email }: { children: React.ReactNode; 
         </nav>
         <div className="main">
           <header className="bar">
-            <div className="t"><span className="label">turboIES</span><h1>{title}</h1></div>
+            <div className="t"><span className="label">Crankwise</span><h1>{title}</h1></div>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
               <span className="label email" style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{email}</span>
               <ThemeToggle />

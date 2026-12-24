@@ -23,7 +23,7 @@ export default function Invite() {
   return (
     <div className="lp">
       <header className="lp-bar">
-        <span className="lp-brand"><Icon n="logo" size={28} /><b>turboIES</b></span>
+        <span className="lp-brand"><Icon n="logo" size={28} /><b>Crankwise</b></span>
         <nav aria-label="Account"><ThemeToggle /><Link href="/login" className="btn solid lp-cta"><span>Sign in with Google</span></Link></nav>
       </header>
       <main>

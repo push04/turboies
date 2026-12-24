@@ -38,7 +38,7 @@ export default function Login() {
       <form className="panel" onSubmit={go} style={{ width: '100%', maxWidth: 400, padding: 30 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 26 }}>
           <span className="rail brand" style={{ all: 'unset' }}><Icon n="logo" size={34} /></span>
-          <div><div style={{ fontWeight: 600, fontSize: 18, letterSpacing: '.01em' }}>turboIES</div><div className="label">Mechanical, ESE objective</div></div>
+          <div><div style={{ fontWeight: 600, fontSize: 18, letterSpacing: '.01em' }}>Crankwise</div><div className="label">Mechanical engineering exams</div></div>
         </div>
         <div className="tabs" role="tablist">
           <button type="button" role="tab" aria-selected={mode === 'in'} onClick={() => { setMode('in'); setErr(''); setInfo(''); }}>Sign in</button>

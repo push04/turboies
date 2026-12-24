@@ -1,2 +1,2 @@
-{ "name": "turboIES", "short_name": "turboIES", "start_url": "/", "display": "fullscreen", "display_override": ["fullscreen", "standalone"],
+{ "name": "Crankwise", "short_name": "Crankwise", "start_url": "/", "display": "fullscreen", "display_override": ["fullscreen", "standalone"],
   "background_color": "#0a0a0a", "theme_color": "#0a0a0a", "orientation": "any", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

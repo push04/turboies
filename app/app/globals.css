@@ -1,4 +1,4 @@
-/* turboIES: two themes, neutral greys only. Square corners, hairlines, tick marks. */
+/* Crankwise: two themes, neutral greys only. Square corners, hairlines, tick marks. */
 :root{--g0:#fff;--g1:#fafafa;--g2:#f3f3f3;--g3:#eaeaea;--g4:#dcdcdc;--g5:#c4c4c4;--g6:#a1a1a1;--g7:#7a7a7a;--g8:#545454;--g9:#2e2e2e;--g10:#161616;--g11:#000}
 [data-theme=light]{--bg:var(--g2);--panel:var(--g0);--sunk:var(--g1);--line:var(--g4);--line2:var(--g5);--ink:var(--g10);--mute:var(--g7);--soft:var(--g8);--inv-bg:var(--g10);--inv-ink:var(--g1);--hatch:rgba(0,0,0,.14);color-scheme:light}
 [data-theme=dark]{--bg:#0b0b0b;--panel:#121212;--sunk:#0e0e0e;--line:#262626;--line2:#383838;--ink:#ececec;--mute:#8c8c8c;--soft:#b3b3b3;--inv-bg:#ececec;--inv-ink:#0b0b0b;--hatch:rgba(255,255,255,.16);color-scheme:dark}
