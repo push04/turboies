@@ -137,6 +137,7 @@ export default function Runner() {
             </div>
             <p className="label fine">Swipe left or right to move. Keys: A to D answer, arrows move{mock ? ', F flag' : ''}, B save.</p>
           </section>)}
+        {pal && <div className="palshade" onClick={() => setPal(false)} aria-hidden="true" />}
         <aside className={'pal panel' + (pal ? ' open' : '')} aria-label="Question palette">
           <h2><span>Palette</span><button className="icon-btn palclose" aria-label="Close palette" onClick={() => setPal(false)}><Icon n="x" size={18} /></button></h2>
           <div className="palgrid">{S.ids.map((id, i) => <button key={id} className={'pb' + cls(i)} onClick={() => jump(i)} aria-label={`Question ${i + 1}${S.ans[id]?.pick ? ', answered' : ''}${S.ans[id]?.flag ? ', flagged' : ''}`} aria-current={i === S.idx}>{i + 1}</button>)}</div>

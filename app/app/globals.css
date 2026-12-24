@@ -426,3 +426,11 @@ input.in:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srg
 .off{max-width:520px;margin:60px auto;text-align:center}
 .rich .katex,.rich .katex *{word-break:normal;overflow-wrap:normal;white-space:nowrap}.rich .katex .mord.text,.rich .katex .mtight{white-space:nowrap}
 .opt .rich p{margin:0}.opt .rich{display:inline}.opt .katex{font-size:1.02em}
+/* mobile palette sheet: panel entrance animations were holding it open (animation fill beats transform) */
+@media(max-width:900px){
+  .pal,.pal.panel{animation:none!important;opacity:1!important;transform:translateY(110%)!important;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+  .pal.open,.pal.panel.open{transform:none!important;visibility:visible;pointer-events:auto;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .palshade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39;animation:fade .2s both}
+}
+@media(min-width:901px){.palshade{display:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
