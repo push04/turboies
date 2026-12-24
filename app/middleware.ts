@@ -23,4 +23,4 @@ export async function middleware(req: NextRequest) {
   if (data.user && isLogin) return NextResponse.redirect(new URL('/', req.url));
   return res;
 }
-export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icon.svg).*)'] };
+export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|svg|jpg|jpeg|ico|webp|webmanifest|txt|html)$).*)'] };
