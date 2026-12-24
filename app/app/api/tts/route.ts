@@ -8,6 +8,8 @@ const wav = (pcm: Buffer, rate = 24000) => {
   h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
   return Buffer.concat([h, pcm]);
 };
+/** The model reads out whatever it is given, so no instructions go in with the text. Only tidy markdown marks that would be spoken aloud. */
+const spoken = (t: string) => t.replace(/```[\s\S]*?```/g, ' ').replace(/[*_`#>|~]+/g, '').replace(/^\s*[-+]\s+/gm, '').replace(/\s+\n/g, '\n').trim();
 export async function POST(req: Request) {
   const user = await requireUser(12); if (!user) return NextResponse.json({ error: 'unauthorized or rate limited' }, { status: 401 });
   if (!(await featureOn('listen'))) return NextResponse.json({ error: 'This feature is switched off right now.' }, { status: 403 });
@@ -16,7 +18,7 @@ export async function POST(req: Request) {
   if (!text || text.length > 3000) return NextResponse.json({ error: 'text must be 1-3000 characters' }, { status: 400 });
   try {
     const j = await geminiTry(process.env.GEMINI_TTS_MODELS, {
-      contents: [{ parts: [{ text: `Read this calmly and clearly, like a teacher:\n${text}` }] }],
+      contents: [{ parts: [{ text: spoken(text) }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice || 'Kore' } } } },
     });
     const d = j.candidates[0].content.parts[0].inlineData as { data: string; mimeType: string };
