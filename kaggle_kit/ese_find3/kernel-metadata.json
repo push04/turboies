@@ -1,0 +1,20 @@
+{
+  "id": "levitatelabs/ese-find3",
+  "title": "ese-find3",
+  "code_file": "recut.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "levitatelabs/ese-source",
+    "levitatelabs/ese-missing3"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "levitatelabs/ese-ocr"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "levitatelabs/ese-find6-pack",
+  "title": "ese-find6-pack",
+  "code_file": "pack.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "levitatelabs/ese-missing6"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "levitatelabs/ese-find6"
+  ],
+  "model_sources": []
+}

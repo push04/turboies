@@ -31,6 +31,15 @@ for fn in ('keys_0.jsonl', 'keys_1.jsonl'):
         try: j = json.loads(re.sub(r'^```(?:json)?|```$', '', r['raw'].strip(), flags=re.M).strip())
         except Exception: continue
         if isinstance(j, dict) and nname(r['file']): nv[(nname(r['file']), r['page'])].append(j)
+for fn in ('keys2_0.jsonl', 'keys2_1.jsonl'):   # half-page readings: merge left and right into one reading per page
+    half = collections.defaultdict(lambda: {'series': None, 'answers': {}})
+    for l in open('question_bank/_kaggle/keys2_out/' + fn, encoding='utf-8'):
+        r = json.loads(l)
+        try: j = json.loads(re.sub(r'^```(?:json)?|```$', '', r['raw'].strip(), flags=re.M).strip())
+        except Exception: continue
+        if isinstance(j, dict) and nname(r['file']):
+            h = half[(nname(r['file']), r['page'])]; h['series'] = h['series'] or j.get('series'); h['answers'].update({k: x for k, x in (j.get('answers') or {}).items() if x})
+    for k, h in half.items(): nv[k].append(h)
 # (key file, paper, page -> series) from table order A,B,C,D inside each quartet
 layout = {'2013_all': {1: 5, 2: 9}, '2014_all': {1: 13, 2: 17}, '2012_all': {1: 13, 2: 17}}
 cands = []; rep = collections.defaultdict(lambda: [0, 0, 0])
