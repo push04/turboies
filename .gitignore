@@ -11,3 +11,7 @@ download_*.log
 
 .env
 .env.*
+
+.mcp.json
+*.pem
+*.key
