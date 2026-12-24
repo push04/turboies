@@ -424,3 +424,5 @@ input.in:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srg
 .inv-steps{list-style:none;display:grid;gap:12px;margin-top:12px}.inv-steps li{display:flex;gap:16px;align-items:baseline;font-size:17px}.inv-steps .mono{color:var(--mute)}
 .banner{padding:9px 20px;border-bottom:1px solid var(--line);background:var(--sunk);font:500 14px var(--f-cond),sans-serif;letter-spacing:.02em;animation:rise .35s both}
 .off{max-width:520px;margin:60px auto;text-align:center}
+.rich .katex,.rich .katex *{word-break:normal;overflow-wrap:normal;white-space:nowrap}.rich .katex .mord.text,.rich .katex .mtight{white-space:nowrap}
+.opt .rich p{margin:0}.opt .rich{display:inline}.opt .katex{font-size:1.02em}
