@@ -19,7 +19,7 @@ export default function Search() {
       try {
         const ref = term.match(/^(?:ese[\s-]*)?(20\d\d)[\s,-]*(?:p(?:aper)?[\s-]*([12]))?[\s,-]*q?(?:uestion)?[\s-]*(\d{1,3})$/i); // "2019 q15", "2019 p2 15", "ese-2019-p2-q015"
         if (ref) { let r = sb.from('questions').select('id,year,paper,number,subject_id,topic_id').eq('year', +ref[1]).eq('number', +ref[3]); if (ref[2]) r = r.eq('paper', +ref[2]); const { data } = await r.order('paper'); if (data?.length) { setHits(data as Hit[]); setBusy(false); return; } }
-        const { data, error } = await sb.rpc('search_questions', { q: term, lim: 60 }); if (error) throw new Error(error.message);
+        const { data, error } = await sb.rpc('search_questions', { q: term, lim: 60 }); if (error) throw new Error(error.message.replace(/^FREE_LIMIT:\s*/, ''));
         let rows = data as Hit[];
         if (!rows.length) { const { data: d2 } = await sb.from('questions').select('id,year,paper,number,subject_id,topic_id,stem').ilike('stem', `%${term.replace(/[%_]/g, '')}%`).limit(40); rows = (d2 || []).map((r: any) => ({ ...r, snippet: r.stem.slice(0, 160) })); }
         setHits(rows); setSub('');
@@ -34,7 +34,7 @@ export default function Search() {
     <div className="page" style={{ maxWidth: 880 }}>
       <label className="searchbox"><Icon n="search" size={20} /><input className="in" autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search words, a formula term, or a paper such as 2019 q15" aria-label="Search questions" /></label>
       <p className="label fine">Searches the machine-read text of every question. If the text of a question is poor, it may not be found; report it from the question page.</p>
-      {err && <div className="err" role="alert">{err}</div>}
+      {err && <div className="err" role="alert">{err} {/Plus/.test(err) && <a href="/pricing" style={{ textDecoration: 'underline' }}>See Plus</a>}</div>}
       {hits && subs.length > 1 && <div className="chips" style={{ margin: '14px 0' }} role="group" aria-label="Filter by subject"><button className="tgl" aria-pressed={!sub} onClick={() => setSub('')}>All {hits.length}</button>{subs.map(([k, n]) => <button key={k} className="tgl" aria-pressed={sub === k} onClick={() => setSub(k)}>{k === '-' ? 'Unclassified' : bank ? subjectName(bank, k) : k}<span className="n">{n}</span></button>)}</div>}
       {busy && <div className="panel" style={{ marginTop: 14 }}><div className="sk" style={{ width: '50%', marginBottom: 12 }} /><div className="sk" style={{ height: 50 }} /></div>}
       {hits && !busy && !shown.length && <div className="empty" style={{ marginTop: 14 }}>No question matches "{q}". Try fewer or different words.</div>}

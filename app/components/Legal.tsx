@@ -28,7 +28,7 @@ export default function Legal({ title, children }: { title: string; children: Re
           {children}
         </article>
       </main>
-      <footer className="lp-foot"><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span><span className="label">Not affiliated with UPSC, GATE or any exam body.</span></footer>
+      <footer className="lp-foot"><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/refunds">Refunds</Link> · <Link href="/pricing">Pricing</Link> · <Link href="/contact">Contact</Link></span><span className="label">Not affiliated with UPSC, GATE or any exam body.</span></footer>
     </div>
   );
 }

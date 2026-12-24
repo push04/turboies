@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { requireUser, withinDailyCap } from '@/lib/auth';
+import { requireUser, aiAllowed } from '@/lib/auth';
 import { featureOn } from '@/lib/admin';
 import { geminiTry, textOf } from '@/lib/gemini';
 export const maxDuration = 60;
@@ -7,7 +7,7 @@ const LEN: Record<string, [number, string]> = { short: [140, 'about one minute']
 export async function POST(req: Request) {
   const user = await requireUser(10); if (!user) return NextResponse.json({ error: 'unauthorized or rate limited' }, { status: 401 });
   if (!(await featureOn('ask'))) return NextResponse.json({ error: 'This feature is switched off right now.' }, { status: 403 });
-  if (!(await withinDailyCap(user.id, 'ai', 150))) return NextResponse.json({ error: 'You have used today\'s allowance for AI help. It resets tomorrow.' }, { status: 429 });
+  { const g = await aiAllowed(user.id); if (!g.ok) return NextResponse.json({ error: g.msg }, { status: 429 }); }
   const { topic, length } = await req.json() as { topic: string; length?: string };
   const t = (topic || '').trim(); if (t.length < 2 || t.length > 1500) return NextResponse.json({ error: 'topic must be 2-1500 characters' }, { status: 400 });
   const [words, mins] = LEN[length || 'standard'] || LEN.standard;

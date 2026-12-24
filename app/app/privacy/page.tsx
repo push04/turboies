@@ -10,6 +10,7 @@ export default function Privacy() {
         <li><b>Your account.</b> The email address and name on the account you sign in with. With Google sign-in, Google gives us your email, your name and a profile picture link. We never see your Google password. If you use a username and password, we keep the username and a scrambled form of the password, never the password itself.</li>
         <li><b>Your practice.</b> The questions you answer, what you chose, whether it was right, how long you took, what you saved or flagged, your review schedule, and the mock tests you take.</li>
         <li><b>Your settings.</b> Theme, text size and similar choices. Some are stored in your browser only.</li>
+        <li><b>Your plan and payments.</b> Whether you have Free or Plus, when it ends, and the id of your subscription. When you pay, Razorpay collects your card, UPI or bank details directly. We never see or store them, and we only receive the payment status and subscription details.</li>
         <li><b>What you send us.</b> Feedback messages and reports on questions, with your email and the page you were on.</li>
         <li><b>What you give the AI tools.</b> If you use Ask, Listen or Generate, the text you type, a photo you attach, or a voice recording you make is sent to produce the reply. We do not keep recordings or photos after the reply is made. Replies are not stored for later.</li>
         <li><b>Technical records.</b> Our hosting provider keeps ordinary server logs, such as IP address, browser type and the time of a request, for security and to keep the service running.</li>
@@ -21,6 +22,7 @@ export default function Privacy() {
         <li>To let you sign in and keep your progress.</li>
         <li>To show your accuracy, weak topics and the questions due for review.</li>
         <li>To answer your AI requests and your feedback.</li>
+        <li>To take payment, switch Plus on or off, and keep records of payments as the law requires.</li>
         <li>To protect the service from misuse and to fix faults.</li>
         <li>To count, without naming anyone, how the site is used so we know what to improve.</li>
       </ul>
@@ -35,6 +37,7 @@ export default function Privacy() {
         <li><b>Supabase</b> stores accounts, progress, feedback and question images, and handles sign-in.</li>
         <li><b>Vercel</b> hosts the website.</li>
         <li><b>Google</b> provides Google sign-in and, through its Gemini service, the AI replies and speech. Text, photos and voice you give the AI tools are sent to it for that purpose.</li>
+        <li><b>Razorpay</b> takes payments for Plus and manages the recurring charge.</li>
         <li><b>Spotify</b> is involved only if you choose to connect it in the music player. The connection token stays in your browser.</li>
       </ul>
       <p>Some of these services process data on servers outside India. They have their own privacy terms, which apply to what they do with your data.</p>

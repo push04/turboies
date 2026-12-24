@@ -31,6 +31,9 @@ export default function Terms() {
       </ul>
       <p>If you break these terms, we may limit or end your access and delete your account.</p>
 
+      <h2>Free and Plus</h2>
+      <p>Crankwise has a Free plan with daily limits and a paid plan called Plus. The limits and prices are on the <a href="/pricing">Pricing page</a>. We may change them, and a change to a price does not affect a period you have already paid for. Plus renews each month or year until you cancel. You can cancel at any time, and the <a href="/refunds">refund and cancellation policy</a> says when we give money back. Payments are handled by Razorpay.</p>
+
       <h2>Your feedback</h2>
       <p>When you send feedback or report a question, you allow us to use it to improve the site, without paying you. We will not publish your name or email with it.</p>
 

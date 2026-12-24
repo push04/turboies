@@ -60,7 +60,7 @@ export default function Runner() {
     if (!mock && next) {
       const correct = q.answer ? q.answer === next : null; const ms = ref.current!.ans[qid].ms;
       const { error } = await sb.from('attempts').insert({ question_id: qid, chosen: next, correct, time_ms: ms, mode: 'practice', session_id: S.id });
-      if (error) setErr(error.message); else if (correct !== null) srsUpdate(sb, qid, correct);
+      if (error) setErr(error.message.replace(/^FREE_LIMIT:\s*/, '')); else if (correct !== null) srsUpdate(sb, qid, correct);
     }
   };
   const flag = () => qid && upd((s) => ({ ...s, ans: { ...s.ans, [qid]: { ...(s.ans[qid] || blank()), flag: !s.ans[qid]?.flag } } }));
@@ -113,7 +113,7 @@ export default function Runner() {
         </div>
       </div>
       <div className="prog" role="progressbar" aria-valuemin={0} aria-valuemax={S.ids.length} aria-valuenow={stats.answered}><i style={{ width: `${(100 * stats.answered) / S.ids.length}%` }} /></div>
-      {err && <div className="err" role="alert">{err}</div>}
+      {err && <div className="err" role="alert">{err} {/Plus/.test(err) && <a href="/pricing" style={{ textDecoration: 'underline' }}>See Plus</a>}</div>}
       <div className="runbody">
         {!q ? <section className="panel"><div className="sk" style={{ width: '40%', marginBottom: 18 }} /><div className="sk" style={{ height: 160 }} /></section> : (
           <section className="panel qcard" key={q.id}

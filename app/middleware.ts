@@ -18,7 +18,7 @@ export async function middleware(req: NextRequest) {
   if (!data.user && req.nextUrl.searchParams.has('error_description') && pth !== '/login' && !pth.startsWith('/api')) { const u = req.nextUrl.clone(); u.pathname = '/auth/callback'; return NextResponse.redirect(u); }
   const path = req.nextUrl.pathname; const isLogin = path.startsWith('/login');
   if (!data.user && path === '/') return NextResponse.rewrite(new URL('/welcome', req.url));
-  const open = isLogin || path === '/welcome' || path === '/invite' || path === '/privacy' || path === '/terms' || /^\/google[0-9a-f]+\.html$/.test(path) || path === '/api/signup' || path === '/auth/callback';
+  const open = isLogin || path === '/welcome' || path === '/invite' || path === '/privacy' || path === '/terms' || path === '/pricing' || path === '/refunds' || path === '/contact' || path === '/api/billing/webhook' || /^\/google[0-9a-f]+\.html$/.test(path) || path === '/api/signup' || path === '/auth/callback';
   if (!data.user && !open) return NextResponse.redirect(new URL('/login', req.url));
   if (data.user && isLogin) return NextResponse.redirect(new URL('/', req.url));
   return res;

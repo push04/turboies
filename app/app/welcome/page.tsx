@@ -60,7 +60,7 @@ export default function Welcome() {
         </section>
       </main>
 
-      <footer className="lp-foot"><span>Crankwise · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span><span className="label">Not affiliated with UPSC. Question papers belong to their publisher.</span></footer>
+      <footer className="lp-foot"><span>Crankwise · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/pricing">Pricing</Link> · <Link href="/refunds">Refunds</Link> · <Link href="/contact">Contact</Link></span><span className="label">Not affiliated with UPSC. Question papers belong to their publisher.</span></footer>
     </div>
   );
 }

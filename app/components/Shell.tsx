@@ -10,7 +10,7 @@ import SpotifyProvider from './SpotifyProvider';
 import MiniPlayer from './MiniPlayer';
 import { useEffect, useState } from 'react';
 import { loadSettings, DEFAULTS, featureOfPath, FEATURES, type Settings } from '@/lib/flags';
-const NAV = [['/', 'Dashboard', 'grid'], ['/practice', 'Practice', 'target'], ['/mock', 'Mock test', 'timer'], ['/weak', 'Weak topics', 'alert'], ['/search', 'Search', 'search'], ['/generate', 'Generate', 'ask'], ['/music', 'Music', 'music'], ['/ask', 'Ask', 'ask'], ['/listen', 'Listen', 'wave'], ['/feedback', 'Feedback', 'send'], ['/settings', 'Settings', 'sliders']] as const;
+const NAV = [['/', 'Dashboard', 'grid'], ['/practice', 'Practice', 'target'], ['/mock', 'Mock test', 'timer'], ['/weak', 'Weak topics', 'alert'], ['/search', 'Search', 'search'], ['/generate', 'Generate', 'ask'], ['/music', 'Music', 'music'], ['/ask', 'Ask', 'ask'], ['/listen', 'Listen', 'wave'], ['/feedback', 'Feedback', 'send'], ['/pricing', 'Plus', 'check'], ['/settings', 'Settings', 'sliders']] as const;
 const ADMIN = ['/admin', 'Admin', 'lock'] as const;
 export default function Shell({ children, email }: { children: React.ReactNode; email: string }) {
   const path = usePathname(); const router = useRouter();

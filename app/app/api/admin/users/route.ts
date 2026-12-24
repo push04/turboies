@@ -21,6 +21,10 @@ export async function POST(req: Request) {
     const r = await supabaseAdminFetch('/rest/v1/admins', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates' }, body: JSON.stringify({ user_id: id, email: u?.email || null }) });
     return NextResponse.json({ ok: r.ok }, { status: r.ok ? 200 : 502 });
   }
+  if (action === 'grant_plus' || action === 'revoke_plus') {
+    const r = await supabaseAdminFetch('/rest/v1/subscriptions?on_conflict=user_id', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ user_id: id, plan: action === 'grant_plus' ? 'plus' : 'free', status: 'active', source: 'grant', current_period_end: null, razorpay_subscription_id: null, updated_at: new Date().toISOString() }) });
+    return NextResponse.json({ ok: r.ok }, { status: r.ok ? 200 : 502 });
+  }
   if (action === 'remove_admin') { const r = await supabaseAdminFetch(`/rest/v1/admins?user_id=eq.${id}`, { method: 'DELETE' }); return NextResponse.json({ ok: r.ok }, { status: r.ok ? 200 : 502 }); }
   return NextResponse.json({ error: 'unknown action' }, { status: 400 });
 }

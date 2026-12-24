@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { requireUser, withinDailyCap } from '@/lib/auth';
+import { requireUser, aiAllowed } from '@/lib/auth';
 import { featureOn } from '@/lib/admin';
 import { supabaseAdminFetch } from '@/lib/supabase/server';
 import { geminiTry, textOf } from '@/lib/gemini';
@@ -27,7 +27,7 @@ function fixMath(t: string) {
 export async function POST(req: Request) {
   const user = await requireUser(8); if (!user) return NextResponse.json({ error: 'unauthorized or rate limited' }, { status: 401 });
   if (!(await featureOn('generate'))) return NextResponse.json({ error: 'This feature is switched off right now.' }, { status: 403 });
-  if (!(await withinDailyCap(user.id, 'ai', 150))) return NextResponse.json({ error: 'You have used today\'s allowance for AI help. It resets tomorrow.' }, { status: 429 });
+  { const g = await aiAllowed(user.id, 'gen'); if (!g.ok) return NextResponse.json({ error: g.msg }, { status: 429 }); }
   const { topic, count } = await req.json() as { topic: string; count?: number };
   if (!topic || !/^P[12]-S\d{2}-T\d{2}$/.test(topic)) return NextResponse.json({ error: 'choose a topic' }, { status: 400 });
   const n = Math.max(1, Math.min(5, Math.floor(count || 3)));

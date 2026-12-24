@@ -64,6 +64,7 @@ export default function Admin() {
             <div className="adnum"><span className="mono">{u.attempts}</span><span className="sub">answers{u.last_attempt ? `, last ${ago(u.last_attempt)}` : ''}</span></div>
             <div className="adact">{u.is_admin && <span className="chip">admin</span>}{banned && <span className="chip bad">blocked</span>}
               <button className="btn ghost sm" onClick={() => userAct(u.id, u.is_admin ? 'remove_admin' : 'make_admin')}>{u.is_admin ? 'Remove admin' : 'Make admin'}</button>
+              <button className="btn ghost sm" onClick={() => userAct(u.id, 'grant_plus')}>Give Plus</button><button className="btn ghost sm" onClick={() => userAct(u.id, 'revoke_plus')}>Remove Plus</button>
               <button className="btn ghost sm" onClick={() => userAct(u.id, banned ? 'unban' : 'ban')}>{banned ? 'Unblock' : 'Block'}</button></div>
           </div>); })}
       </section>}

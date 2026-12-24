@@ -9,7 +9,7 @@ type Kind = 'paper' | 'mix' | 'weak';
 const shuffle = <T,>(a: T[]) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 export default function Mock() {
   const router = useRouter(); const sb = useRef(supabaseBrowser()).current;
-  const [bank, setBank] = useState<Bank | null>(null); const [me, setMe] = useState<Me | null>(null); const [err, setErr] = useState('');
+  const [bank, setBank] = useState<Bank | null>(null); const [me, setMe] = useState<Me | null>(null); const [err, setErr] = useState(''); const [lim, setLim] = useState('');
   const [kind, setKind] = useState<Kind>('paper'); const [year, setYear] = useState(2024); const [paper, setPaper] = useState('2'); const [n, setN] = useState(60); const [mins, setMins] = useState(48); const [unseen, setUnseen] = useState(true); const [minsEdited, setEdited] = useState(false);
   const [running, setRunning] = useState<string | null>(null);
   useEffect(() => { Promise.all([loadBank(sb), loadMe(sb)]).then(([b, m]) => { setBank(b); setMe(m); }).catch((e) => setErr(e.message)); const r = readSess(); if (r?.mode === 'mock') setRunning(r.title); }, [sb]);
@@ -32,7 +32,7 @@ export default function Mock() {
     const w = pool.map((q) => ({ q, k: Math.pow(Math.random(), 1 / Math.max(0.05, (wk.get(q.t)?.weak ?? 0.5) + 0.1)) }));
     return w.sort((a, b) => b.k - a.k).slice(0, n).map((x) => x.q);
   };
-  const start = () => { const qs = make(); if (!qs.length) return; const title = kind === 'paper' ? `ESE ${year} Paper ${paper === '1' ? 'I' : 'II'}` : kind === 'mix' ? `Syllabus mix of ${qs.length}` : `Weak-spot mock of ${qs.length}`; saveSess(newSess('mock', title, qs.map((q) => q.id), mins)); router.push('/practice/run'); };
+  const start = async () => { const qs = make(); if (!qs.length) return; setLim(''); const { data: gate } = await sb.rpc('can_start_mock'); if (gate && gate.ok === false) { setLim(`Free includes 3 mock tests a week and you have taken ${gate.used}. Plus is unlimited.`); return; } const title = kind === 'paper' ? `ESE ${year} Paper ${paper === '1' ? 'I' : 'II'}` : kind === 'mix' ? `Syllabus mix of ${qs.length}` : `Weak-spot mock of ${qs.length}`; saveSess(newSess('mock', title, qs.map((q) => q.id), mins)); router.push('/practice/run'); };
   if (err) return <div className="page"><div className="err" role="alert">{err}</div></div>;
   if (!bank || !me) return <div className="page" style={{ maxWidth: 760 }}><div className="panel"><div className="sk" style={{ width: '40%', marginBottom: 18 }} /><div className="sk" style={{ height: 160 }} /></div></div>;
   const keyed = kind === 'paper' ? paperQs.filter((q) => q.key).length : null;
@@ -51,6 +51,7 @@ export default function Mock() {
         </div>
         {kind !== 'paper' && <label className="check"><input type="checkbox" checked={unseen} onChange={(e) => setUnseen(e.target.checked)} /><span>Prefer questions I have not attempted</span></label>}
         <div className="sub" style={{ margin: '14px 0' }}>{count} questions, {mins} minutes, out of {count * MARKS.right} marks.{keyed !== null && keyed < count ? ` Answer key loaded for ${keyed} of ${count}; the rest will be saved but not scored.` : ''}</div>
+        {lim && <div className="err" role="alert" style={{ marginBottom: 10 }}>{lim} <Link href="/pricing" style={{ textDecoration: 'underline' }}>See Plus</Link></div>}
         <div className="acts"><button className="btn solid" disabled={!count} onClick={start}><Icon n="timer" size={18} /><span>Start test</span></button><Link className="btn ghost" href="/practice"><Icon n="target" size={18} /><span>Practice instead</span></Link></div>
         <p className="label fine" style={{ marginTop: 16 }}>The timer runs on the clock, so leaving the page does not pause it. Your answers are saved when you submit, or automatically when time runs out.</p>
       </section>
