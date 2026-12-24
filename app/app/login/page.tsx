@@ -21,12 +21,13 @@ export default function Login() {
     if (mode === 'up' && pw !== pw2) return setErr('The two passwords do not match.');
     setBusy(true);
     const sb = supabaseBrowser();
-    const id = email.trim().includes('@') ? email.trim() : `${email.trim().toLowerCase()}@turboies.online`;
+    const bare = !email.trim().includes('@'); const id = bare ? `${email.trim().toLowerCase()}@crankwise.online` : email.trim();
     if (mode === 'up') {
       const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: email, password: pw }) });
       if (!r.ok) { setBusy(false); return setErr((await r.json().catch(() => ({}))).error || 'Could not create the account.'); }
     }
-    const { error } = await sb.auth.signInWithPassword({ email: id, password: pw });
+    let { error } = await sb.auth.signInWithPassword({ email: id, password: pw });
+    if (error && bare) ({ error } = await sb.auth.signInWithPassword({ email: `${email.trim().toLowerCase()}@turboies.online`, password: pw })); // accounts made before the rename
     setBusy(false);
     if (error) return setErr(nice(error.message));
     if (remember) localStorage.setItem('turboies.user', email.trim()); else localStorage.removeItem('turboies.user');
