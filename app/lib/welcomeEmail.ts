@@ -18,7 +18,7 @@ export function welcomeEmail(name: string, email: string) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${esc(subject)}</title>
 <style>@media (prefers-color-scheme:dark){.bg{background:#0a0a0a!important}.card{background:#141414!important;border-color:#333333!important}.ink{color:#f2f2f2!important}.soft{color:#bdbdbd!important}.mute{color:#8a8a8a!important}.btn{background:#f2f2f2!important}.btn a{color:#0a0a0a!important}.rule{border-color:#333333!important}.logo{background:#ffffff!important}}@media (max-width:520px){.pad{padding:24px 20px!important}}</style></head>
 <body class="bg" style="margin:0;padding:0;background:#f4f4f4">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f4f4f4">Three things worth doing first, and what is still missing.</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f4f4f4">Three things worth doing first.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="bg" style="background:#f4f4f4"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px">
 <tr><td style="padding:0 0 14px 2px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle"><img class="logo" src="${SITE}/email-logo.png" width="36" height="36" alt="" style="display:block;border:0;background:#ffffff"></td><td valign="middle" class="ink" style="padding-left:10px;font:600 18px Helvetica,Arial,sans-serif;color:#111111;letter-spacing:.01em">Crankwise</td></tr></table></td></tr>
@@ -29,7 +29,7 @@ export function welcomeEmail(name: string, email: string) {
 <p class="ink" style="margin:26px 0 12px;font:600 13px/1 Helvetica,Arial,sans-serif;color:#111111;letter-spacing:.08em;text-transform:uppercase">Worth doing first</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${steps}</table>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 24px"><tr><td class="btn" style="background:#111111"><a href="${SITE}/" style="display:inline-block;padding:13px 26px;font:600 15px Helvetica,Arial,sans-serif;color:#ffffff;text-decoration:none;letter-spacing:.02em">Open Crankwise</a></td></tr></table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="rule" style="border-top:1px solid #dddddd;padding-top:18px"><p class="soft" style="margin:0;font:15px/23px Helvetica,Arial,sans-serif;color:#555555"><b class="ink" style="color:#111111">A fair warning.</b> A question only appears once its answer has been checked, so some years look thin, especially before 2012. More are added as keys are found.</p></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="rule" style="border-top:1px solid #dddddd;padding-top:18px"><p class="soft" style="margin:0;font:15px/23px Helvetica,Arial,sans-serif;color:#555555"><b class="ink" style="color:#111111">It grows every week.</b> A question goes live once its answer key is checked, so the newer papers are the fullest and the older years fill in as keys turn up. GATE papers are next.</p></td></tr></table>
 <p class="soft" style="margin:20px 0 0;font:15px/23px Helvetica,Arial,sans-serif;color:#555555">Hit reply if something is broken or missing. A person reads it.</p>
 <p class="ink" style="margin:14px 0 0;font:15px/23px Helvetica,Arial,sans-serif;color:#111111">${esc(sign)}</p>
 </td></tr>
@@ -44,7 +44,7 @@ ${STEPS.map(([n, t]) => `${n}  ${t}`).join('\n')}
 
 Open Crankwise: ${SITE}/
 
-A fair warning. A question only appears once its answer has been checked, so some years look thin, especially before 2012. More are added as keys are found.
+It grows every week. A question goes live once its answer key is checked, so the newer papers are the fullest and the older years fill in as keys turn up. GATE papers are next.
 
 Hit reply if something is broken or missing. A person reads it.
 
