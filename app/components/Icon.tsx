@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react';
 /** Custom 24px line icons, drawn for this app: square caps and mitred joins, no fills. */
 const P: Record<string, string> = {
-  logo: 'M18.7 18A9 9 0 1 1 18.7 6M7 8.5L9.6 16L12 10.8L14.4 16L17 8.5',
+  logo: 'M18.69 18.02A9 9 0 1 1 17.29 4.72 M6.4 9L9.4 17L12 11L14.6 17L18.03 7.76',
   grid: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
   target: 'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3',
   ask: 'M4 5h16v11H11l-4 4v-4H4zM8 9.500h8M8 12.500h5',
@@ -45,6 +45,7 @@ export default function Icon({ n, size = 20, ...rest }: { n: keyof typeof P | st
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...rest}>
       <path d={P[n] || ''} />
+      {n === 'logo' && <><circle cx="18.69" cy="5.98" r="1.9" /><circle cx="18.69" cy="5.98" r=".45" fill="currentColor" stroke="none" /></>}
     </svg>
   );
 }
