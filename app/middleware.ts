@@ -14,7 +14,7 @@ export async function middleware(req: NextRequest) {
   try { data = (await sb.auth.getUser()).data; } catch { /* network or auth outage: treat as signed out */ }
   const path = req.nextUrl.pathname; const isLogin = path.startsWith('/login');
   if (!data.user && path === '/') return NextResponse.rewrite(new URL('/welcome', req.url));
-  const open = isLogin || path === '/welcome' || path === '/invite' || path === '/api/signup' || path === '/auth/callback';
+  const open = isLogin || path === '/welcome' || path === '/invite' || path === '/privacy' || path === '/terms' || path === '/api/signup' || path === '/auth/callback';
   if (!data.user && !open) return NextResponse.redirect(new URL('/login', req.url));
   if (data.user && isLogin) return NextResponse.redirect(new URL('/', req.url));
   return res;

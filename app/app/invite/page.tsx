@@ -48,6 +48,7 @@ export default function Invite() {
         </section>
         <section className="lp-end reveal"><h2>Try one paper this week.</h2><Link href="/login" className="btn solid"><span>Sign in with Google</span><Icon n="arrow" size={18} /></Link></section>
       </main>
+      <footer className="lp-foot"><span>Crankwise · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span><span className="label">Not affiliated with UPSC, GATE or any exam body.</span></footer>
     </div>
   );
 }

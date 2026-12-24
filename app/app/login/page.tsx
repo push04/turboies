@@ -45,7 +45,7 @@ export default function Login() {
           <button type="button" role="tab" aria-selected={mode === 'in'} onClick={() => { setMode('in'); setErr(''); setInfo(''); }}>Sign in</button>
         </div>
         <button type="button" className="btn gbtn" onClick={google} disabled={busy}><span className="gmark" aria-hidden="true"><Icon n="google" size={20} /></span><span>Continue with GSV Google</span></button>
-        <div className="hint" style={{ marginTop: 8 }}>Invite only for GSV students (@gsv.ac.in). Older accounts can still use a username below.</div>
+        <div className="hint" style={{ marginTop: 8 }}>By continuing you accept the <a href="/terms" target="_blank" rel="noreferrer">terms</a> and <a href="/privacy" target="_blank" rel="noreferrer">privacy policy</a>. Invite only for GSV students (@gsv.ac.in). Older accounts can still use a username below.</div>
         <div className="or" aria-hidden="true"><span>or</span></div>
         <label className="field"><span className="label">{mode === 'up' ? 'Choose a username (or use your email)' : 'Email or username'}</span><input ref={idRef} className="in" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label className="field"><span className="label">Password</span>

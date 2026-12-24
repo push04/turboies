@@ -434,3 +434,7 @@ input.in:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srg
 }
 @media(min-width:901px){.palshade{display:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+/* legal pages */
+.legal{max-width:720px;margin:0 auto;padding:36px 0 64px;line-height:1.7;font-size:17px}.legal h1{font:600 clamp(30px,5vw,44px)/1.1 var(--f-body);margin:6px 0 20px;letter-spacing:-.01em}
+.legal h2{font:600 19px var(--f-body);margin:34px 0 8px}.legal p{margin:10px 0;color:var(--soft)}.legal ul{margin:10px 0 10px 1.2em;color:var(--soft)}.legal li{margin:8px 0}.legal b{color:var(--ink);font-weight:600}
+.legal a,.lp-foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
