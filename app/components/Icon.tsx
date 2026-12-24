@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react';
 /** Custom 24px line icons, drawn for this app: square caps and mitred joins, no fills. */
 const P: Record<string, string> = {
-  logo: 'M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM12 9.2C12 5.5 13.6 3.6 17 3M14.8 12c3.7 0 5.6 1.6 6.2 5M12 14.8c0 3.7-1.600 5.600-5 6.200M9.200 12c-3.700 0-5.600-1.600-6.200-5',
+  logo: 'M18.7 18A9 9 0 1 1 18.7 6M7 8.5L9.6 16L12 10.8L14.4 16L17 8.5',
   grid: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
   target: 'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3',
   ask: 'M4 5h16v11H11l-4 4v-4H4zM8 9.500h8M8 12.500h5',
