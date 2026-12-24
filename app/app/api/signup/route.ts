@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdminFetch } from '@/lib/supabase/server';
+import { serverSettings } from '@/lib/admin';
 export const maxDuration = 20;
 // Creates an already-confirmed account on the server, so sign-up never depends on email delivery.
 const hits = new Map<string, number[]>();
@@ -14,6 +15,8 @@ export async function POST(req: Request) {
   if (!isEmail && !/^[a-z0-9_.]{3,24}$/.test(raw)) return NextResponse.json({ error: 'Use 3 to 24 letters, numbers, dots or underscores for the username, or a valid email.' }, { status: 400 });
   if (!password || password.length < 8 || password.length > 72) return NextResponse.json({ error: 'The password needs 8 to 72 characters.' }, { status: 400 });
   const email = isEmail ? raw : `${raw}@turboies.online`;
+  if (isEmail) { const dom = raw.split('@')[1]; const st = await serverSettings(); if (!st.signups_open) return NextResponse.json({ error: 'Sign-ups are closed right now.' }, { status: 403 }); if (st.restrict_domain && !st.allowed_emails.includes(raw) && !st.allowed_domains.some((d) => dom === d || dom.endsWith('.' + d))) return NextResponse.json({ error: 'Invite only for GSV students.' }, { status: 403 }); }
+  else return NextResponse.json({ error: 'Sign up with your email address.' }, { status: 403 });
   const r = await supabaseAdminFetch('/auth/v1/admin/users', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { username: isEmail ? raw.split('@')[0] : raw, name: (name || '').slice(0, 60) }, app_metadata: { roles: ['user'] } }),

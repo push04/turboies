@@ -9,5 +9,6 @@ export async function GET(req: Request) {
     const { error } = await sb.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL(dest, u.origin));
   }
-  return NextResponse.redirect(new URL('/login?e=google', u.origin));
+  const why = (u.searchParams.get('error_description') || '') + (u.searchParams.get('error') || '');
+  return NextResponse.redirect(new URL(/invite|college|domain|database error|signup|unexpected_failure/i.test(why) ? '/login?e=domain' : '/login?e=google', u.origin));
 }

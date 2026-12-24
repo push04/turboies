@@ -19,7 +19,7 @@ export default function Welcome() {
     <div className="lp">
       <header className="lp-bar">
         <span className="lp-brand"><Icon n="logo" size={28} /><b>turboIES</b></span>
-        <nav aria-label="Account"><ThemeToggle /><Link href="/login" className="lp-link">Sign in</Link><Link href="/login?mode=up" className="btn solid lp-cta"><span>Create account</span></Link></nav>
+        <nav aria-label="Account"><ThemeToggle /><Link href="/login" className="lp-link">Sign in</Link><Link href="/invite" className="btn solid lp-cta"><span>Join with college email</span></Link></nav>
       </header>
 
       <main>
@@ -28,7 +28,7 @@ export default function Welcome() {
             <h1>Every ESE mechanical paper since 2000, ready to practise.</h1>
             <p className="lp-lead">Work through past questions the way they were printed, find the topics that cost you marks, and get a clear explanation when something does not click.</p>
             <div className="lp-actions">
-              <Link href="/login?mode=up" className="btn solid"><span>Start practising</span><Icon n="arrow" size={18} /></Link>
+              <Link href="/invite" className="btn solid"><span>Start practising</span><Icon n="arrow" size={18} /></Link>
               <Link href="/login" className="btn"><span>I have an account</span></Link>
             </div>
             <p className="lp-note">Free for personal use. Targeting ESE 2028.</p>
@@ -56,7 +56,7 @@ export default function Welcome() {
 
         <section className="lp-end reveal">
           <h2>Start with one paper.</h2>
-          <Link href="/login?mode=up" className="btn solid"><span>Create an account</span><Icon n="arrow" size={18} /></Link>
+          <Link href="/invite" className="btn solid"><span>Join with your GSV email</span><Icon n="arrow" size={18} /></Link>
         </section>
       </main>
 

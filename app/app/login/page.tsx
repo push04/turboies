@@ -8,12 +8,12 @@ export default function Login() {
   const [mode, setMode] = useState<'in' | 'up'>('in'); const [email, setEmail] = useState(''); const [pw, setPw] = useState('');
   const [show, setShow] = useState(false); const [pw2, setPw2] = useState(''); const [caps, setCaps] = useState(false); const [remember, setRemember] = useState(true); const idRef = useRef<HTMLInputElement>(null); const pwRef = useRef<HTMLInputElement>(null);
   const [err, setErr] = useState(''); const [info, setInfo] = useState(''); const [busy, setBusy] = useState(false); const router = useRouter();
-  useEffect(() => { const qs = new URLSearchParams(location.search); if (qs.get('mode') === 'up') setMode('up'); if (qs.get('e') === 'google') setErr('Google sign-in did not finish. Try again, or use a username and password.'); const u = localStorage.getItem('turboies.user'); if (u) { setEmail(u); pwRef.current?.focus(); } else idRef.current?.focus(); }, []);
+  useEffect(() => { const qs = new URLSearchParams(location.search); if (qs.get('e') === 'domain') setErr('Invite only for GSV students. Sign in with your @gsv.ac.in account.'); if (qs.get('e') === 'google') setErr('Google sign-in did not finish. Try again, or use a username and password.'); const u = localStorage.getItem('turboies.user'); if (u) { setEmail(u); pwRef.current?.focus(); } else idRef.current?.focus(); }, []);
   const score = (() => { let n = 0; if (pw.length >= 8) n++; if (pw.length >= 12) n++; if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) n++; if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) n++; return n; })();
   const nice = (m: string) => /invalid login/i.test(m) ? 'That username or password is not right.' : /already registered/i.test(m) ? 'An account with this name already exists. Try signing in.' : /rate limit|too many/i.test(m) ? 'Too many attempts. Wait a minute and try again.' : /fetch|network/i.test(m) ? 'No connection. Check your network.' : m;
   const google = async () => {
     setErr(''); setBusy(true);
-    const { error } = await supabaseBrowser().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/auth/callback`, queryParams: { prompt: 'select_account' } } });
+    const { error } = await supabaseBrowser().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/auth/callback`, queryParams: { prompt: 'select_account', hd: 'gsv.ac.in' } } });
     if (error) { setBusy(false); setErr(error.message); }
   };
   const go = async (e: React.FormEvent) => {
@@ -42,9 +42,9 @@ export default function Login() {
         </div>
         <div className="tabs" role="tablist">
           <button type="button" role="tab" aria-selected={mode === 'in'} onClick={() => { setMode('in'); setErr(''); setInfo(''); }}>Sign in</button>
-          <button type="button" role="tab" aria-selected={mode === 'up'} onClick={() => { setMode('up'); setErr(''); setInfo(''); }}>Create account</button>
         </div>
-        <button type="button" className="btn gbtn" onClick={google} disabled={busy}><span className="gmark" aria-hidden="true"><Icon n="google" size={20} /></span><span>Continue with Google</span></button>
+        <button type="button" className="btn gbtn" onClick={google} disabled={busy}><span className="gmark" aria-hidden="true"><Icon n="google" size={20} /></span><span>Continue with GSV Google</span></button>
+        <div className="hint" style={{ marginTop: 8 }}>Invite only for GSV students (@gsv.ac.in). Older accounts can still use a username below.</div>
         <div className="or" aria-hidden="true"><span>or</span></div>
         <label className="field"><span className="label">{mode === 'up' ? 'Choose a username (or use your email)' : 'Email or username'}</span><input ref={idRef} className="in" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label className="field"><span className="label">Password</span>

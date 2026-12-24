@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth';
+import { featureOn } from '@/lib/admin';
 import { supabaseAdminFetch } from '@/lib/supabase/server';
 import { geminiTry, textOf } from '@/lib/gemini';
 export const maxDuration = 60;
@@ -15,6 +16,7 @@ const SYSTEM =
 
 export async function POST(req: Request) {
   const user = await requireUser(8); if (!user) return NextResponse.json({ error: 'unauthorized or rate limited' }, { status: 401 });
+  if (!(await featureOn('generate'))) return NextResponse.json({ error: 'This feature is switched off right now.' }, { status: 403 });
   const { topic, count } = await req.json() as { topic: string; count?: number };
   if (!topic || !/^P[12]-S\d{2}-T\d{2}$/.test(topic)) return NextResponse.json({ error: 'choose a topic' }, { status: 400 });
   const n = Math.max(1, Math.min(5, Math.floor(count || 3)));

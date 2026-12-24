@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/auth';
+import { featureOn } from '@/lib/admin';
 import { supabaseAdminFetch } from '@/lib/supabase/server';
 import { geminiTry, textOf, SYSTEM_TUTOR, type Part } from '@/lib/gemini';
 export const maxDuration = 60;
 export async function POST(req: Request) {
   const user = await requireUser(20); if (!user) return NextResponse.json({ error: 'unauthorized or rate limited' }, { status: 401 });
+  if (!(await featureOn('ask'))) return NextResponse.json({ error: 'This feature is switched off right now.' }, { status: 403 });
   const { prompt, qid, history, images } = await req.json() as { prompt: string; qid?: string; history?: { role: 'user' | 'model'; text: string; images?: string[] }[]; images?: string[] };
   let image = '', ctx = '';
   if (qid && /^ESE-\d{4}-P[12]-Q\d{3}$/.test(qid)) {
