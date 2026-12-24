@@ -42,13 +42,12 @@ export default function Mechanism() {
           return (
             <g key={i} transform={`translate(${g.x} ${g.y})`}>
               <g transform={`rotate(${g.phase})`}>
-                <g className={`spin${g.rev ? ' rev' : ''}`} style={{ transformOrigin: `${g.x}px ${g.y}px`, animationDuration: `${g.dur}s` }} transform={`translate(0 0)`}>
-                  <g style={{}}>
-                    <path d={d} />
-                    <circle r={g.hub} />
-                    {g.holes.map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} />)}
-                    <path d={`M${-g.hub} 0H${g.hub}M0 ${-g.hub}V${g.hub}`} strokeWidth="1" />
-                  </g>
+                <g>
+                  <animateTransform attributeName="transform" type="rotate" from={g.rev ? '360 0 0' : '0 0 0'} to={g.rev ? '0 0 0' : '360 0 0'} dur={`${g.dur}s`} repeatCount="indefinite" />
+                  <path d={d} />
+                  <circle r={g.hub} />
+                  {g.holes.map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} />)}
+                  <path d={`M${-g.hub} 0H${g.hub}M0 ${-g.hub}V${g.hub}`} strokeWidth="1" />
                 </g>
               </g>
             </g>
